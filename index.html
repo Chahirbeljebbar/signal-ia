@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal IA</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22210%2040%20130%20130%22%3E%3Crect%20x%3D%22210%22%20y%3D%2240%22%20width%3D%22130%22%20height%3D%22130%22%20rx%3D%2230%22%20fill%3D%22%23e0115f%22/%3E%3Cpath%20d%3D%22M249%2072V140%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M261%20140L284%2072L307%20140%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M216%20116H268L275%20104L283%20124L291%2096L298%20116H334%22%20fill%3D%22none%22%20stroke%3D%22%23e0115f%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M216%20116H268L275%20104L283%20124L291%2096L298%20116H334%22%20fill%3D%22none%22%20stroke%3D%22%230b1f4b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="description" content="Signal IA : l'actualité de l'intelligence artificielle chaque jour, en français et en anglais. Modèles, outils, entreprises, Maroc et Afrique, agenda des événements IA.">
+<meta property="og:title" content="Signal IA">
+<meta property="og:description" content="L'actualité de l'IA chaque jour, en français et en anglais, avec les sources.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://chahirbeljebbar.github.io/signal-ia/thumb.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a news agency wire — brisk, factual, bilingual, sourced.
+   IDEA: the daily wire bulletin: a masthead, today's lead dispatch, then the feed by day.
+   PICTURE: the lead dispatch on a white panel beside a pulse chart of dispatches per day.
+   COLOUR and TYPE: oxford blue band, white panels, magenta for the lead; Red Hat Display + Red Hat Text.
+   LAYOUT: blue masthead band holding lead + pulse; sticky filter row; day-grouped feed in one column of cards. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f6fb,#070f26);--ink:light-dark(#0d1530,#e8ecf7);--mute:light-dark(#525b75,#9aa5c4);
+ --panel:light-dark(#ffffff,#0e1a3d);--line:light-dark(#dde2ee,#1f2d57);
+ --band:#0b1f4b;--bandink:#ffffff;--acc:#e0115f;--acc2:light-dark(#b30d4c,#ff5a93)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark],:root:not([data-theme=light]) {--band:light-dark(#0b1f4b,#0a1a40)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.top{background:var(--band);color:var(--bandink)}
+.mast{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:clamp(20px,3vw,36px)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:52px;height:52px;flex:none}
+@media(max-width:600px){.brand svg{width:42px;height:42px}}
+.brand h1{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:800}
+.brand p{margin:2px 0 0;color:#b9c4e4;font-size:15px}
+.lang{display:inline-flex;border:1px solid #3a4f86;border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;min-width:52px;min-height:38px;text-align:center;border-radius:999px;font-weight:600;font-size:15px;color:#c9d3ef}
+.lang button[aria-pressed=true]{background:#fff;color:#0b1f4b}
+.lang button:focus-visible,.chip:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px)}
+.lead{background:#fff;color:#0d1530;border-radius:14px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:14px;min-height:300px}
+:root[data-theme=dark] .lead{background:#0e1a3d;color:#e8ecf7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lead{background:#0e1a3d;color:#e8ecf7}}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--acc2);font-weight:600}
+.kicker .live{background:var(--acc);color:#fff;border-radius:6px;padding:2px 10px}
+.lead h2{font-size:clamp(28px,3.6vw,46px);line-height:1.05;font-weight:800}
+.lead p{margin:0;font-size:17px;max-width:62ch;color:inherit;opacity:.86}
+.lead .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pulse{background:#13295e;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pulse h3{font-size:17px;font-weight:700}
+.pulse small{color:#b9c4e4;font-size:14px}
+.fig{position:relative;min-height:200px;flex:1}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:flex;gap:18px;flex-wrap:wrap}
+.stats b{display:block;font-family:"Red Hat Display";font-size:clamp(26px,3vw,34px);line-height:1}
+.stats span{font-size:13px;color:#b9c4e4}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 220px;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{all:unset;cursor:pointer;flex:none;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.feed{padding:clamp(20px,3vw,40px) max(5vw,16px) 64px}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px 28px;margin-bottom:32px}
+.day h3{font-size:17px;font-weight:700;position:sticky;top:76px;align-self:start;color:var(--mute)}
+.day h3 b{display:block;font-size:30px;line-height:1.05;color:var(--ink)}
+.cards{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 20px;align-items:start}
+.card>.art{grid-row:1/span 6;aspect-ratio:16/10;border-radius:8px;overflow:hidden}
+.card>:not(.art){grid-column:2}
+.art svg{display:block;width:100%;height:100%}
+.card .cat{margin-bottom:2px}
+.lead .art{margin:calc(-1*clamp(20px,3vw,36px)) calc(-1*clamp(20px,3vw,36px)) 4px;height:170px;border-radius:14px 14px 0 0;overflow:hidden}
+.credit{font-size:12px;color:var(--mute)}
+.btn.vid{border-color:var(--acc);color:var(--acc2)}
+@media(max-width:700px){.card{grid-template-columns:minmax(0,1fr)}.card>.art{grid-row:auto;aspect-ratio:16/7}.card>:not(.art){grid-column:1}}
+.cat{font-size:13px;font-weight:600;color:var(--acc2)}
+.card h4{font:700 20px/1.2 "Red Hat Display",sans-serif;margin:0;text-wrap:balance}
+.card p{margin:0;max-width:70ch;color:var(--ink);opacity:.88}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:4px}
+.src{font-size:14px;color:var(--mute)}
+.src a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.btn{all:unset;cursor:pointer;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:10px;border:1px solid var(--line);font-size:15px;font-weight:600;background:transparent}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#fff}
+.li{border-top:1px dashed var(--line);padding-top:12px;margin-top:4px;display:none;flex-direction:column;gap:10px}
+.li.open{display:flex}
+.li textarea{width:100%;min-height:190px;font:15px/1.5 "Red Hat Text",sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.note{color:var(--mute);font-size:14px}
+.state{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mute)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;font-size:15px}
+.nav a{color:#dfe6fa;text-decoration:none;min-height:38px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-color:var(--acc);outline:none}
+.since{display:inline-block;margin-top:6px;font-size:13px;color:#dfe6fa;background:#13295e;border-radius:6px;padding:2px 10px}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.hist{background:var(--panel);border-top:1px solid var(--line)}
+.hist .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:end;margin-bottom:24px}
+.hist h2{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:800}
+.hist .head p{margin:0;color:var(--mute);max-width:60ch}
+.eras{display:flex;gap:8px;overflow-x:auto;margin-bottom:24px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:118px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:36px;padding:0 0 22px;position:relative}
+.tl li::after{content:"";position:absolute;left:112px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--panel);border:3px solid var(--ink)}
+.tl li.big::after{background:var(--acc);border-color:var(--acc)}
+.tl .yr{font:800 30px/1 "Red Hat Display",sans-serif;text-align:right;white-space:nowrap}
+.tl h4{font:700 19px/1.25 "Red Hat Display",sans-serif;margin:0 0 4px}
+.tl p{margin:0;max-width:68ch;opacity:.88}
+.tl .era{font-size:13px;font-weight:600;color:var(--acc2)}
+.bridge{margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:600px){.hist .head{grid-template-columns:minmax(0,1fr)}.tl::before{left:7px}.tl li{grid-template-columns:minmax(0,1fr);gap:4px;padding-left:30px}.tl li::after{left:0;top:6px}.tl .yr{text-align:left;font-size:24px}}
+.sec{border-top:1px solid var(--line)}
+.sec .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:end;margin-bottom:20px}
+.sec h2{font-size:clamp(28px,3.6vw,42px);line-height:1.05;font-weight:800}
+.sec .head p{margin:0;color:var(--mute);max-width:62ch}
+.ask{background:var(--panel)}
+.askbox{display:flex;gap:10px;flex-wrap:wrap}
+.askbox input{flex:1 1 320px;font:inherit;font-size:17px;min-height:52px;padding:10px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.askbox .btn{min-height:52px;padding:0 22px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.answer{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px;white-space:pre-wrap;max-width:80ch;display:none}
+.answer.on{display:block}
+.found{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:24px;display:none}
+.found.on{display:block}
+.found h3{font-size:17px;margin-bottom:8px}
+.found ul{margin:0;padding-left:18px}.found li{margin:4px 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute);white-space:nowrap}
+th button{all:unset;cursor:pointer;min-height:32px}
+th button:focus-visible{outline:3px solid var(--acc)}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .m{font-weight:700}td .s{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;border:1px solid var(--line)}
+.tag.open{background:light-dark(#e6f7ee,#103a26);border-color:transparent}
+.cmpfig{position:relative;height:360px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:20px}
+.cmpfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.srcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.sgroup{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.sgroup h3{font-size:17px;margin-bottom:8px}
+.sgroup ul{list-style:none;margin:0;padding:0}
+.sgroup li{padding:6px 0;border-top:1px solid var(--line)}
+.sgroup li:first-child{border-top:0}
+.sgroup a{font-weight:600}.sgroup span{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.sec .head{grid-template-columns:minmax(0,1fr)}.cmpfig{height:280px}}
+.appgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.app{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.app .ahead{display:flex;gap:12px;align-items:center}
+.mono{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 18px "Red Hat Display",sans-serif;color:#fff;background:#0b1f4b}
+.mono.d1{background:#e0115f}.mono.d2{background:#13295e}.mono.d3{background:#1f9d63}.mono.d4{background:#6a3fd1}.mono.d5{background:#c25a00}
+.app h3{font-size:19px;line-height:1.2}
+.app .ed{font-size:13px;color:var(--mute)}
+.app .feat{font-weight:600;font-size:15px;color:var(--acc2)}
+.app p{margin:0;font-size:15px}
+.app .last{border-top:1px dashed var(--line);padding-top:8px;font-size:14px}
+.app .last b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.app .row{margin-top:auto}
+.verify{margin-top:12px;max-width:80ch;border:1px solid var(--acc);border-radius:12px;padding:14px 18px;background:var(--bg)}
+.verify p{margin:0 0 8px;font-size:15px}
+.faq{margin-top:28px}.faq h3{font-size:19px;margin-bottom:10px}
+.faq details{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px;max-width:80ch}
+.faq summary{cursor:pointer;font-weight:600;min-height:28px}
+.faq .fa{white-space:pre-wrap;margin:8px 0}
+.hum{background:var(--panel)}
+.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-items:start}
+.artc{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.artc .art{aspect-ratio:16/8}
+.artc .in{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.artc h3{font-size:22px;line-height:1.15}
+.artc .chapo{margin:0;font-size:16px;opacity:.9}
+.artc details summary{cursor:pointer;font-weight:600;color:var(--acc2);min-height:36px;display:flex;align-items:center}
+.artc .body p{margin:0 0 12px;max-width:68ch}.artc .body ul{margin:0 0 12px;padding-left:20px}
+.artc .meta{font-size:13px;color:var(--mute)}
+.past{display:flex;gap:6px;align-items:center;font-size:15px;min-height:44px}
+.past input{width:18px;height:18px}
+.evs{display:flex;flex-direction:column;gap:12px}
+.ev{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;align-items:start}
+.ev .dt{background:var(--band);color:#fff;border-radius:10px;text-align:center;padding:10px 6px;font-family:"Red Hat Display",sans-serif}
+.ev .dt b{display:block;font-size:30px;line-height:1}.ev .dt span{display:block;font-size:14px;text-transform:lowercase}.ev .dt small{display:block;font-size:12px;color:#b9c4e4;margin-top:4px}
+.ev h3{font-size:20px;line-height:1.2;margin-bottom:4px}
+.ev .where{font-size:14px;color:var(--mute)}
+.ev p{margin:6px 0 0;max-width:72ch}
+.ev .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.ev.old{opacity:.65}
+.prop{margin-top:18px;max-width:760px}.prop summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.propf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:8px}
+.propf input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+@media(max-width:600px){.ev{grid-template-columns:76px minmax(0,1fr);gap:12px}.ev .dt b{font-size:24px}}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.pulse .fig{min-height:160px}}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}.day h3{position:static}.day h3 b{display:inline;font-size:22px;margin-inline-end:8px}}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <div class="mast">
+   <div class="brand">
+    <svg viewBox="210 40 130 130" aria-hidden="true"><rect x="210" y="40" width="130" height="130" rx="30" fill="#e0115f"/><path d="M249 72V140" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M261 140L284 72L307 140" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 116H268L275 104L283 124L291 96L298 116H334" fill="none" stroke="#e0115f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 116H268L275 104L283 124L291 96L298 116H334" fill="none" stroke="#0b1f4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h1>Signal IA</h1><p id="tagline">Les nouveautés de l'intelligence artificielle, chaque jour, sourcées.</p><span class="since" id="since">En ligne depuis le 25 novembre 2026</span></div>
+   </div>
+   <nav class="nav" aria-label="Sections"><a href="#demander" id="nAsk">Poser une question</a><a href="#fil" id="nFil">Le fil</a><a href="#humain" id="nHum">Humain & IA</a><a href="#agenda" id="nAg">Agenda</a><a href="#comparer" id="nCmp">Comparer les modèles</a><a href="#logiciels" id="nApp">Logiciels & IA</a><a href="#sources" id="nSrc">Sources</a><a href="#histoire" id="nHist">Histoire de l'IA</a></nav>
+   <div class="lang" role="group" aria-label="Langue / Language">
+    <button id="lfr" aria-pressed="true">FR</button><button id="len" aria-pressed="false">EN</button>
+   </div>
+  </div>
+  <div class="hero">
+   <article class="lead" id="lead" aria-live="polite">
+    <div class="art" id="leadArt" aria-hidden="true"></div>
+    <div class="kicker"><span class="live" id="leadTag">À la une</span><span id="leadMeta">Chargement…</span></div>
+    <h2 id="leadTitle">Le fil se charge</h2>
+    <p id="leadSum"></p>
+    <div class="foot" id="leadFoot"></div>
+   </article>
+   <aside class="pulse">
+    <h3 id="pulseT">Activité des 14 derniers jours</h3>
+    <small id="pulseS">Nombre de nouveautés publiées par jour</small>
+    <div class="fig"><svg id="pulse" role="img" aria-label="Nouveautés par jour"></svg></div>
+    <div class="stats"><div><b id="sTotal">0</b><span id="lTotal">nouveautés</span></div><div><b id="sWeek">0</b><span id="lWeek">sur 7 jours</span></div><div><b id="sLast">—</b><span id="lLast">dernière mise à jour</span></div></div>
+   </aside>
+  </div>
+ </div>
+</header>
+
+<section class="sec ask band" id="demander" aria-labelledby="aT">
+ <div class="wrap">
+  <div class="head"><h2 id="aT">Trouve l'info que tu cherches</h2><p id="aP">Pose ta question en français ou en anglais : la réponse s'appuie sur les actualités, le comparateur, l'histoire et les sources du site, avec les liens.</p></div>
+  <form class="askbox" id="askf"><input id="askq" type="text" autocomplete="off" aria-label="Ta question"><button class="btn solid" type="submit" id="askb">Demander</button></form>
+  <div class="sugg" id="sugg"></div>
+  <div class="answer" id="ans" aria-live="polite"></div>
+  <div class="verify" id="ver" hidden><p id="verT"></p><div class="row"><a class="btn" id="verG" target="_blank" rel="noopener"></a><a class="btn" id="verN" target="_blank" rel="noopener"></a><button class="btn solid" id="verQ" type="button"></button><span class="note" id="verM"></span></div></div>
+  <div class="faq" id="faq" hidden><h3 id="faqT">Questions vérifiées</h3><div id="faqL"></div></div>
+ </div>
+</section>
+
+<div id="fil">
+<nav class="bar" aria-label="Filtres">
+ <div class="wrap">
+  <div class="search"><input id="q" type="search" placeholder="Rechercher un modèle, une entreprise…" aria-label="Rechercher"></div>
+  <select id="month" aria-label="Archive par mois"></select>
+  <div class="chips" id="chips"></div>
+ </div>
+</nav>
+
+<main class="feed"><div class="wrap"><div class="found" id="found" aria-live="polite"></div></div><div class="wrap" id="feed"><div class="state" id="state">Chargement du fil…</div></div></main>
+</div>
+
+<section class="sec band hum" id="humain" aria-labelledby="hmT">
+ <div class="wrap">
+  <div class="head"><h2 id="hmT">Humain & IA</h2><p id="hmP">Nos points de vue : l'IA change d'outil chaque mois, ton savoir-faire reste. Ce qui fait la valeur de l'humain, et comment avancer avec la vague plutôt que contre elle.</p></div>
+  <div class="tools"><div class="chips" id="hfil"></div></div>
+  <div class="arts" id="arts"></div>
+ </div>
+</section>
+
+<section class="sec band" id="agenda" aria-labelledby="agT">
+ <div class="wrap">
+  <div class="head"><h2 id="agT">Agenda de l'IA</h2><p id="agP">Conférences, forums, salons et ateliers sur l'IA, au Maroc, en Afrique et dans le monde. Vérifie toujours les dates sur le site officiel avant de réserver.</p></div>
+  <div class="tools"><div class="chips" id="egr"></div><select id="egt" aria-label="Type d'événement"></select><label class="past"><input type="checkbox" id="egp"> <span id="egpL">Voir les événements passés</span></label></div>
+  <div class="evs" id="evs"></div>
+  <details class="prop" id="prop"><summary id="propS">Proposer un événement</summary>
+   <form id="propF" class="propf"><input id="pN" required maxlength="160" aria-label="Nom"><input id="pD" required maxlength="60" aria-label="Dates"><input id="pC" required maxlength="80" aria-label="Ville"><input id="pU" required maxlength="300" type="url" aria-label="Lien"><button class="btn solid" id="pB" type="submit"></button><span class="note" id="pM"></span></form></details>
+ </div>
+</section>
+
+<section class="sec band" id="comparer" aria-labelledby="cT">
+ <div class="wrap">
+  <div class="head"><h2 id="cT">Comparer les modèles d'IA</h2><p id="cP">Les principaux modèles du moment : prix de l'API, taille de contexte, score à l'Artificial Analysis Intelligence Index et ouverture. Clique sur une colonne pour trier.</p></div>
+  <div class="tools"><div class="chips" id="mfil"></div></div>
+  <div class="scroll"><table id="mt"></table></div>
+  <div class="cmpfig"><svg id="msvg" role="img" aria-label="Score selon le prix"></svg></div>
+  <p class="note" id="cNote">Score : Artificial Analysis Intelligence Index v5, réglage le plus performant ; plus haut = mieux. Prix en dollars par million de jetons (entrée / sortie). Chaque ligne cite sa source.</p>
+ </div>
+</section>
+
+<section class="sec band" id="logiciels" aria-labelledby="lT">
+ <div class="wrap">
+  <div class="head"><h2 id="lT">L'IA dans les logiciels du quotidien</h2><p id="lP">Canva, Photoshop, Microsoft 365, Google Workspace… ce que l'IA y fait aujourd'hui, et leur dernière nouveauté.</p></div>
+  <div class="tools"><div class="chips" id="afil"></div></div>
+  <div class="appgrid" id="appg"></div>
+ </div>
+</section>
+
+<section class="sec band" id="sources" aria-labelledby="sT">
+ <div class="wrap">
+  <div class="head"><h2 id="sT">Les grandes sources de l'IA</h2><p id="sP">Celles que la mise à jour quotidienne passe en revue. Pour aller directement à la source.</p></div>
+  <div class="srcgrid" id="srcg"></div>
+ </div>
+</section>
+
+<section class="hist band" id="histoire" aria-labelledby="hT">
+ <div class="wrap">
+  <div class="head"><h2 id="hT">L'IA depuis sa création</h2><p id="hP">Des premiers neurones formels de 1943 à l'IA générative : les étapes qui ont mené aux nouveautés du fil.</p></div>
+  <div class="eras" id="eras"></div>
+  <ol class="tl" id="tl"></ol>
+  <div class="bridge"><a class="btn solid" href="#fil" id="hBack">Suivre la suite au quotidien</a></div>
+ </div>
+</section>
+
+<footer><div class="wrap" id="foot">Mis à jour automatiquement chaque jour. Chaque nouveauté renvoie à sa source ; les annonces d'entreprises sont présentées comme telles.</div></footer>
+
+<script>
+{
+const T={
+ fr:{tag:"Les nouveautés de l'intelligence artificielle, chaque jour, sourcées.",lead:"À la une",pulseT:"Activité des 14 derniers jours",pulseS:"Nombre de nouveautés publiées par jour",total:"nouveautés",week:"sur 7 jours",last:"dernière mise à jour",q:"Rechercher un modèle, une entreprise…",all:"Tout",src:"Source",li:"Post LinkedIn",hide:"Masquer le post",copy:"Copier le post",copied:"Copié",sel:"Texte sélectionné : Ctrl+C",read:"Lire la source",loading:"Chargement du fil…",slow:"Le fil met du temps à répondre. Il s'affichera dès qu'il sera joignable.",nodb:"Le fil ne peut pas être lu dans cette vue. Ouvre la page connecté à claude.ai.",empty:"Aucune nouveauté pour l'instant : la première mise à jour arrive bientôt.",none:"Aucun résultat pour ce filtre.",err:"Le fil n'a pas pu être chargé.",foot:"Mis à jour automatiquement chaque jour. Chaque nouveauté renvoie à sa source ; les annonces d'entreprises sont présentées comme telles.",today:"Aujourd'hui",yest:"Hier",
+  cats:{models:"Modèles",business:"Business",policy:"Politique & régulation",research:"Recherche",maroc:"Maroc & Afrique",tools:"Logiciels & outils"}},
+ en:{tag:"What's new in artificial intelligence, every day, with sources.",lead:"Top story",pulseT:"Activity over the last 14 days",pulseS:"Number of stories published per day",total:"stories",week:"in 7 days",last:"last update",q:"Search a model, a company…",all:"All",src:"Source",li:"LinkedIn post",hide:"Hide post",copy:"Copy post",copied:"Copied",sel:"Text selected: Ctrl+C",read:"Read the source",loading:"Loading the wire…",slow:"The wire is slow to answer. It will appear as soon as it can be reached.",nodb:"The wire can't be read in this view. Open the page signed in to claude.ai.",empty:"No stories yet: the first update is on its way.",none:"No results for this filter.",err:"The wire could not be loaded.",foot:"Updated automatically every day. Every story links to its source; company announcements are presented as such.",today:"Today",yest:"Yesterday",
+  cats:{models:"Models",business:"Business",policy:"Policy & regulation",research:"Research",maroc:"Morocco & Africa",tools:"Software & tools"}}
+};
+Object.assign(T.fr,{since:"En ligne depuis le 25 novembre 2026",nFil:"Le fil",nHist:"Histoire de l'IA",hT:"L'IA depuis sa création",hP:"Des premiers neurones formels de 1943 à l'IA générative : les étapes qui ont mené aux nouveautés du fil.",hBack:"Suivre la suite au quotidien",allM:"Tous les mois",allE:"Toutes les époques",
+ eras:{found:"Fondations (1943–1969)",winter:"Hivers et renouveaux (1970–1996)",ml:"Apprentissage automatique (1997–2016)",gen:"IA générative (2017– )"}});
+Object.assign(T.en,{since:"Online since 25 November 2026",nFil:"The wire",nHist:"History of AI",hT:"AI since the beginning",hP:"From the first formal neurons in 1943 to generative AI: the milestones that led to today's wire.",hBack:"Follow what comes next, daily",allM:"All months",allE:"All eras",
+ eras:{found:"Foundations (1943–1969)",winter:"Winters and revivals (1970–1996)",ml:"Machine learning (1997–2016)",gen:"Generative AI (2017– )"}});
+const HIST=[
+ ["1943","found",0,"Le premier neurone formel","The first formal neuron","Warren McCulloch et Walter Pitts décrivent un modèle mathématique du neurone : la base lointaine des réseaux de neurones.","Warren McCulloch and Walter Pitts describe a mathematical model of the neuron, the distant basis of neural networks."],
+ ["1950","found",1,"Turing pose la question : les machines peuvent-elles penser ?","Turing asks: can machines think?","Alan Turing publie « Computing Machinery and Intelligence » et propose le jeu de l'imitation, devenu le test de Turing.","Alan Turing publishes 'Computing Machinery and Intelligence' and proposes the imitation game, later known as the Turing test."],
+ ["1956","found",1,"Naissance officielle de l'« intelligence artificielle »","The official birth of 'artificial intelligence'","À l'atelier de Dartmouth, John McCarthy, Marvin Minsky, Claude Shannon et Nathaniel Rochester donnent son nom et son programme à la discipline.","At the Dartmouth workshop, John McCarthy, Marvin Minsky, Claude Shannon and Nathaniel Rochester give the field its name and agenda."],
+ ["1958","found",0,"Le perceptron de Rosenblatt","Rosenblatt's perceptron","Frank Rosenblatt construit le perceptron, une machine qui apprend à reconnaître des formes simples.","Frank Rosenblatt builds the perceptron, a machine that learns to recognise simple patterns."],
+ ["1966","found",0,"ELIZA, le premier chatbot","ELIZA, the first chatbot","Au MIT, Joseph Weizenbaum crée ELIZA, qui imite un psychothérapeute avec de simples règles de reformulation.","At MIT, Joseph Weizenbaum creates ELIZA, which mimics a psychotherapist using simple rephrasing rules."],
+ ["1969","found",0,"Les limites du perceptron","The limits of the perceptron","Le livre « Perceptrons » de Minsky et Papert montre les limites des réseaux à une couche et refroidit la recherche sur les réseaux de neurones.","Minsky and Papert's book 'Perceptrons' shows the limits of single-layer networks and chills neural network research."],
+ ["1973","winter",0,"Premier « hiver de l'IA »","The first 'AI winter'","Le rapport Lighthill au Royaume-Uni juge les promesses non tenues ; les financements reculent pendant plusieurs années.","The Lighthill report in the UK finds the promises unmet; funding falls for several years."],
+ ["1980","winter",0,"L'âge des systèmes experts","The age of expert systems","Des programmes à base de règles, comme XCON chez DEC, entrent en entreprise et relancent l'investissement.","Rule-based programs such as XCON at DEC enter business and revive investment."],
+ ["1986","winter",1,"La rétropropagation relance les réseaux de neurones","Backpropagation revives neural networks","Rumelhart, Hinton et Williams popularisent la rétropropagation du gradient, qui permet d'entraîner des réseaux à plusieurs couches.","Rumelhart, Hinton and Williams popularise backpropagation, which makes it possible to train multi-layer networks."],
+ ["1987","winter",0,"Deuxième hiver de l'IA","The second AI winter","Le marché des systèmes experts s'effondre et la confiance dans l'IA recule jusqu'au milieu des années 1990.","The expert-system market collapses and confidence in AI falls until the mid-1990s."],
+ ["1997","ml",1,"Deep Blue bat Kasparov","Deep Blue beats Kasparov","L'ordinateur d'IBM bat le champion du monde d'échecs Garry Kasparov en match officiel.","IBM's computer defeats world chess champion Garry Kasparov in a formal match."],
+ ["1998","ml",0,"Les réseaux convolutifs lisent l'écriture","Convolutional networks read handwriting","Yann LeCun et ses collègues présentent LeNet-5, utilisé pour lire les chèques et les codes postaux.","Yann LeCun and colleagues present LeNet-5, used to read cheques and postcodes."],
+ ["2006","ml",0,"Le terme « deep learning » s'impose","'Deep learning' takes hold","Geoffrey Hinton montre comment entraîner efficacement des réseaux profonds, relançant tout le domaine.","Geoffrey Hinton shows how to train deep networks effectively, reviving the whole field."],
+ ["2009","ml",0,"ImageNet","ImageNet","Fei-Fei Li et son équipe publient ImageNet, une base de millions d'images annotées qui devient la référence de la vision par ordinateur.","Fei-Fei Li and her team release ImageNet, a database of millions of labelled images that becomes computer vision's benchmark."],
+ ["2011","ml",0,"Watson gagne à Jeopardy!, Siri arrive","Watson wins Jeopardy!, Siri arrives","IBM Watson bat les champions du jeu télévisé et Apple lance Siri : l'IA entre dans le grand public.","IBM Watson beats the game show's champions and Apple launches Siri: AI reaches the general public."],
+ ["2012","ml",1,"AlexNet déclenche la révolution du deep learning","AlexNet sparks the deep learning revolution","Le réseau d'Alex Krizhevsky, Ilya Sutskever et Geoffrey Hinton écrase la compétition ImageNet grâce aux GPU.","The network by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton crushes the ImageNet competition using GPUs."],
+ ["2014","ml",0,"Les GAN apprennent à créer des images","GANs learn to create images","Ian Goodfellow invente les réseaux antagonistes génératifs, premiers modèles capables de produire des images réalistes.","Ian Goodfellow invents generative adversarial networks, the first models able to produce realistic images."],
+ ["2016","ml",1,"AlphaGo bat Lee Sedol","AlphaGo beats Lee Sedol","Le programme de DeepMind bat l'un des meilleurs joueurs de go au monde, un jeu jugé hors de portée des machines.","DeepMind's program beats one of the world's best Go players, a game thought beyond machines' reach."],
+ ["2017","gen",1,"Le Transformer change tout","The Transformer changes everything","Des chercheurs de Google publient « Attention Is All You Need » : l'architecture Transformer est à la base de tous les grands modèles de langage actuels.","Google researchers publish 'Attention Is All You Need': the Transformer architecture underpins every large language model today."],
+ ["2018","gen",0,"BERT et GPT : les premiers grands modèles de langage","BERT and GPT: the first large language models","Google lance BERT et OpenAI le premier GPT, pré-entraînés sur de grands volumes de texte.","Google releases BERT and OpenAI the first GPT, both pre-trained on large volumes of text."],
+ ["2020","gen",1,"GPT-3 et AlphaFold 2","GPT-3 and AlphaFold 2","GPT-3 montre qu'un modèle géant peut accomplir des tâches variées à partir de quelques exemples ; AlphaFold 2 prédit la structure des protéines avec une précision inédite.","GPT-3 shows a giant model can handle varied tasks from a few examples; AlphaFold 2 predicts protein structures with unprecedented accuracy."],
+ ["2022","gen",1,"ChatGPT, l'IA pour tous","ChatGPT, AI for everyone","Lancé le 30 novembre, ChatGPT devient l'application grand public à la croissance la plus rapide de l'époque.","Launched on 30 November, ChatGPT becomes the fastest-growing consumer app of its time."],
+ ["2023","gen",0,"GPT-4, Claude, Llama : la course s'accélère","GPT-4, Claude, Llama: the race speeds up","OpenAI lance GPT-4, Anthropic Claude, Meta ses modèles ouverts Llama ; en décembre, l'Union européenne trouve un accord politique sur l'AI Act.","OpenAI releases GPT-4, Anthropic Claude, Meta its open Llama models; in December the European Union reaches a political deal on the AI Act."],
+ ["2024","gen",1,"L'AI Act entre en vigueur, l'IA reçoit deux Nobel","The AI Act takes effect, AI wins two Nobels","Le règlement européen sur l'IA entre en vigueur le 1er août. Le Nobel de physique récompense Hopfield et Hinton, celui de chimie Hassabis, Jumper et Baker.","The EU AI Act enters into force on 1 August. The Nobel in Physics goes to Hopfield and Hinton, Chemistry to Hassabis, Jumper and Baker."],
+ ["2025","gen",0,"L'ère des modèles de raisonnement et des agents","The era of reasoning models and agents","Les modèles qui « réfléchissent » avant de répondre se généralisent, DeepSeek-R1 montre qu'un modèle ouvert peut rivaliser, et les agents IA commencent à exécuter des tâches complètes.","Models that 'think' before answering become common, DeepSeek-R1 shows an open model can compete, and AI agents start carrying out whole tasks."],
+ ["2026","gen",1,"Le Maroc lance « AI Made in Morocco »","Morocco launches 'AI Made in Morocco'","Le 12 janvier, le Maroc présente sa feuille de route nationale pour une IA souveraine ; en octobre, un ministère dédié à l'IA est créé.","On 12 January Morocco presents its national roadmap for sovereign AI; in October, a ministry dedicated to AI is created."],
+ ["2026","gen",1,"Anthropic, première entreprise d'IA de pointe cotée en Bourse","Anthropic, the first frontier AI company to go public","Le 19 novembre, Anthropic fait ses débuts au Nasdaq dans la plus grande introduction en Bourse de l'histoire. La suite est dans le fil.","On 19 November Anthropic debuts on the Nasdaq in the largest IPO on record. What comes next is in the wire."]
+];
+Object.assign(T.fr,{nAsk:"Poser une question",nCmp:"Comparer les modèles",nSrc:"Sources",aT:"Trouve l'info que tu cherches",aP:"Pose ta question en français ou en anglais : la réponse s'appuie sur les actualités, le comparateur, l'histoire et les sources du site, avec les liens.",askb:"Demander",askPh:"Ex. : quel modèle d'IA coûte le moins cher pour coder ?",
+ sugg:["Quel est le modèle le plus performant aujourd'hui ?","Quel modèle choisir avec un petit budget ?","Quelles sont les actus IA au Maroc ?","Qu'est-ce qui s'est passé cette semaine ?","Qu'est-ce qu'un Transformer ?"],
+ thinking:"Je cherche dans le site…",askNo:"L'assistant n'est pas disponible dans cette vue. Utilise la recherche du fil ci-dessous.",askBusy:"Trop de questions d'un coup : réessaie dans un instant.",askErr:"La réponse n'a pas pu être obtenue. Réessaie, ou utilise la recherche du fil.",
+ cT:"Comparer les modèles d'IA",cP:"Les principaux modèles du moment : prix de l'API, taille de contexte, score à l'Artificial Analysis Intelligence Index et ouverture. Clique sur une colonne pour trier.",cNote:"Score : Artificial Analysis Intelligence Index v5, réglage le plus performant ; plus haut = mieux. Prix en dollars par million de jetons (entrée / sortie). Chaque ligne cite sa source.",
+ sT:"Les grandes sources de l'IA",sP:"Celles que la mise à jour quotidienne passe en revue. Pour aller directement à la source.",
+ h:{m:"Modèle",d:"Sortie",i:"Entrée $/M",o:"Sortie $/M",c:"Contexte",s:"Score",a:"Accès",src:"Source"},mAll:"Tous",mOpen:"Poids ouverts",mClosed:"Fermés",open:"Ouvert",closed:"Fermé",na:"n.d.",mEmpty:"Le comparateur se charge…",axX:"Prix de sortie ($ par million de jetons, échelle log)",axY:"Score",
+ fT:"Aussi trouvé sur le site",fM:"Comparateur",fH:"Histoire",fS:"Sources",fN:"actualités correspondent dans le fil ci-dessous"});
+Object.assign(T.en,{nAsk:"Ask a question",nCmp:"Compare models",nSrc:"Sources",aT:"Find the information you need",aP:"Ask in English or French: answers draw on the site's news, model comparison, history and sources, with links.",askb:"Ask",askPh:"E.g.: which AI model is cheapest for coding?",
+ sugg:["What is the most capable model today?","Which model fits a small budget?","What's the AI news in Morocco?","What happened this week?","What is a Transformer?"],
+ thinking:"Searching the site…",askNo:"The assistant isn't available in this view. Use the wire search below.",askBusy:"Too many questions at once: try again in a moment.",askErr:"The answer couldn't be retrieved. Try again, or use the wire search.",
+ cT:"Compare AI models",cP:"Today's leading models: API price, context size, Artificial Analysis Intelligence Index score and openness. Click a column to sort.",cNote:"Score: Artificial Analysis Intelligence Index v5, best-performing setting; higher is better. Prices in dollars per million tokens (input / output). Every row cites its source.",
+ sT:"The major AI sources",sP:"The ones the daily update reviews. Go straight to the source.",
+ h:{m:"Model",d:"Released",i:"Input $/M",o:"Output $/M",c:"Context",s:"Score",a:"Access",src:"Source"},mAll:"All",mOpen:"Open weights",mClosed:"Closed",open:"Open",closed:"Closed",na:"n/a",mEmpty:"Loading the comparison…",axX:"Output price ($ per million tokens, log scale)",axY:"Score",
+ fT:"Also found on the site",fM:"Model comparison",fH:"History",fS:"Sources",fN:"news stories match in the wire below"});
+const SOURCES=[
+ {k:{fr:"Laboratoires (annonces officielles)",en:"Labs (official announcements)"},l:[["OpenAI","https://openai.com/news/","Modèles GPT, ChatGPT, Codex","GPT models, ChatGPT, Codex"],["Anthropic","https://www.anthropic.com/news","Modèles Claude","Claude models"],["Google DeepMind","https://deepmind.google/discover/blog/","Gemini, recherche","Gemini, research"],["Google AI","https://blog.google/technology/ai/","Produits IA de Google","Google AI products"],["Meta AI","https://ai.meta.com/blog/","Llama, Muse, recherche","Llama, Muse, research"],["Mistral AI","https://mistral.ai/news","Modèles européens","European models"],["Microsoft AI","https://blogs.microsoft.com/ai/","Copilot, MAI","Copilot, MAI"],["Hugging Face","https://huggingface.co/blog","Modèles ouverts, outils","Open models, tools"]]},
+ {k:{fr:"Médias tech",en:"Tech media"},l:[["The Verge – IA","https://www.theverge.com/ai-artificial-intelligence","Actu produits et industrie","Product and industry news"],["TechCrunch – IA","https://techcrunch.com/category/artificial-intelligence/","Start-up, levées de fonds","Startups, funding"],["MIT Technology Review","https://www.technologyreview.com/topic/artificial-intelligence/","Analyses de fond","In-depth analysis"],["Reuters – IA","https://www.reuters.com/technology/artificial-intelligence/","Dépêches business et politique","Business and policy wire"],["Ars Technica – IA","https://arstechnica.com/ai/","Technique et société","Tech and society"]]},
+ {k:{fr:"En français",en:"In French"},l:[["ActuIA","https://www.actuia.com/","Veille IA quotidienne","Daily AI watch"],["L'Usine Digitale","https://www.usine-digitale.fr/intelligence-artificielle/","IA et entreprises","AI and business"],["Journal du Net – IA","https://www.journaldunet.com/intelligence-artificielle/","Usages et tutoriels","Uses and tutorials"]]},
+ {k:{fr:"Maroc & Afrique",en:"Morocco & Africa"},l:[["Le Matin","https://lematin.ma/","Actualité nationale","National news"],["Hespress FR","https://fr.hespress.com/","Actualité nationale","National news"],["TelQuel","https://telquel.ma/","Économie et numérique","Economy and digital"],["Le360","https://fr.le360.ma/","Économie","Economy"]]},
+ {k:{fr:"Recherche",en:"Research"},l:[["arXiv – cs.AI","https://arxiv.org/list/cs.AI/recent","Prépublications scientifiques","Research preprints"],["Hugging Face Papers","https://huggingface.co/papers","Articles du jour commentés","Daily curated papers"],["Epoch AI","https://epoch.ai/","Tendances et données","Trends and data"]]},
+ {k:{fr:"Classements & comparaisons",en:"Rankings & comparisons"},l:[["Artificial Analysis","https://artificialanalysis.ai/","Scores, prix, vitesse","Scores, prices, speed"],["LMArena","https://lmarena.ai/","Votes à l'aveugle des utilisateurs","Blind user votes"]]}
+];
+T.fr.vid="Voir la vidéo";T.en.vid="Watch the video";
+const hashStr=s=>{let x=2166136261;for(const c of String(s))x=Math.imul(x^c.charCodeAt(0),16777619);return x>>>0};
+const rng=seed=>()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function art(d){const r=rng(hashStr(d.id||d.title_fr||"x"));const W=320,H=180;const N="#0b1f4b",M="#e0115f",B="#8fa6e0",D="#13295e",Wt="#ffffff";
+ const dark=r()<0.7;const bg=dark?N:M,fg=dark?Wt:Wt,ac=dark?M:N,soft=dark?D:"#b30d4c";let o=`<rect width="${W}" height="${H}" fill="${bg}"/>`;const f=n=>n.toFixed(1);
+ const cat=d.cat||"models";
+ if(cat==="models"){const pts=[];for(let i=0;i<9;i++)pts.push([30+r()*260,25+r()*130]);
+  pts.forEach((p,i)=>pts.slice(i+1).forEach(q=>{const dd=Math.hypot(p[0]-q[0],p[1]-q[1]);if(dd<110)o+=`<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="${B}" stroke-opacity="${f(0.25+0.5*(1-dd/110))}" stroke-width="1.5"/>`}));
+  pts.forEach((p,i)=>{o+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${i%3?4:7}" fill="${i%4?fg:ac}"/>`})}
+ else if(cat==="business"){const n=7;let y=130;for(let i=0;i<n;i++){const hh=25+i*12+r()*18;o+=`<rect x="${34+i*38}" y="${f(H-18-hh)}" width="22" height="${f(hh)}" rx="3" fill="${i===n-1?ac:soft}"/>`}
+  let pth="M30 140";for(let i=0;i<n;i++){y=140-i*15-r()*14;pth+=` L${45+i*38} ${f(y)}`}o+=`<path d="${pth}" fill="none" stroke="${fg}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${45+(n-1)*38}" cy="${f(y)}" r="6" fill="${fg}"/>`}
+ else if(cat==="policy"){o+=`<rect x="60" y="40" width="200" height="12" rx="3" fill="${fg}"/><path d="M60 40 L160 14 L260 40 Z" fill="${soft}"/>`;for(let i=0;i<5;i++)o+=`<rect x="${74+i*40}" y="58" width="14" height="88" rx="2" fill="${i===2?ac:fg}" fill-opacity="${i===2?1:0.85}"/>`;o+=`<rect x="50" y="150" width="220" height="10" rx="3" fill="${fg}"/>`}
+ else if(cat==="research"){const cx=160+(r()-.5)*60,cy=90;for(let i=0;i<4;i++){const rx=40+i*28,ry=16+i*10,rot=f(r()*60-30);o+=`<ellipse cx="${f(cx)}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${B}" stroke-opacity=".7" stroke-width="1.5" transform="rotate(${rot} ${f(cx)} ${cy})"/>`;const a=r()*6.28;o+=`<circle cx="${f(cx+rx*Math.cos(a))}" cy="${f(cy+ry*Math.sin(a))}" r="5" fill="${i===1?ac:fg}" transform="rotate(${rot} ${f(cx)} ${cy})"/>`}o+=`<circle cx="${f(cx)}" cy="${cy}" r="12" fill="${ac}"/>`}
+ else if(cat==="maroc"){const star=(x,y,s,c)=>{let p="";for(let i=0;i<16;i++){const a=i*Math.PI/8,rr=i%2?s*0.62:s;p+=(i?"L":"M")+f(x+rr*Math.cos(a))+" "+f(y+rr*Math.sin(a))}return`<path d="${p}Z" fill="${c}"/>`};
+  for(let y=0;y<=H+30;y+=56)for(let x=(y/56%2)*40;x<=W+40;x+=80)o+=star(x,y,22,soft);o+=star(160,90,46,fg)+star(160,90,22,ac)}
+ else if(cat==="savoirfaire"){for(let i=5;i>0;i--)o+=`<circle cx="160" cy="88" r="${i*16}" fill="${i%2?soft:bg}"/>`;o+=`<circle cx="160" cy="88" r="10" fill="${ac}"/><path d="M60 150 L150 96" stroke="${fg}" stroke-width="4" stroke-linecap="round"/><path d="M150 96 l-14 2 l6 10 z" fill="${fg}"/>`}
+ else if(cat==="humain"){o+=`<circle cx="125" cy="70" r="26" fill="${fg}"/><path d="M80 160 C80 112 170 112 170 160 Z" fill="${fg}"/><circle cx="205" cy="80" r="20" fill="${ac}"/><path d="M170 160 C170 122 240 122 240 160 Z" fill="${ac}"/>`;for(let i=0;i<6;i++)o+=`<circle cx="${f(30+r()*260)}" cy="${f(15+r()*40)}" r="3" fill="${B}"/>`}
+ else if(cat==="vague"){for(let k=0;k<4;k++){let p=`M0 ${60+k*28}`;for(let x=0;x<=W;x+=40)p+=` Q${x+20} ${f(40+k*28+(r()-0.5)*10)} ${x+40} ${60+k*28}`;o+=`<path d="${p}" fill="none" stroke="${k===1?ac:k%2?B:fg}" stroke-width="${k===1?5:3}" stroke-linecap="round" opacity="${k===1?1:0.75}"/>`}o+=`<path d="M138 72 h44 l-8 8 h-28 z" fill="${fg}"/><circle cx="160" cy="60" r="7" fill="${fg}"/>`}
+ else {for(let y=0;y<4;y++)for(let x=0;x<7;x++){const hi=r()<0.12;o+=`<rect x="${22+x*42}" y="${16+y*40}" width="30" height="30" rx="8" fill="${hi?ac:soft}" ${hi?"":`fill-opacity="${f(0.5+r()*0.5)}"`}/>`}}
+ const y0=120+r()*16;o+=`<path d="M0 ${f(y0)}H${f(W*0.42)}l8 -16l10 26l10 -40l9 30h${f(W*0.5)}" fill="none" stroke="${dark?M:N}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`;
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${o}</svg>`}
+Object.assign(T.fr,{nApp:"Logiciels & IA",lT:"L'IA dans les logiciels du quotidien",lP:"Canva, Photoshop, Microsoft 365, Google Workspace… ce que l'IA y fait aujourd'hui, et leur dernière nouveauté.",aAll:"Tous",aLast:"Dernière nouveauté",aNews:"Voir les actus",aSrc:"Source",aEmpty:"Les fiches se chargent…",
+ doms:{design:"Design & image",office:"Bureautique",productivity:"Productivité",video:"Vidéo",crm:"Entreprise & CRM",dev:"Développement"}});
+Object.assign(T.en,{nApp:"Software & AI",lT:"AI in everyday software",lP:"Canva, Photoshop, Microsoft 365, Google Workspace… what AI does in them today, and their latest update.",aAll:"All",aLast:"Latest update",aNews:"See the news",aSrc:"Source",aEmpty:"Loading the profiles…",
+ doms:{design:"Design & imaging",office:"Office suites",productivity:"Productivity",video:"Video",crm:"Business & CRM",dev:"Development"}});
+Object.assign(T.fr,{verT:"Cette réponse ne vient pas (entièrement) du site : elle repose sur les connaissances générales de l'assistant. Vérifie-la avec une source :",verG:"Chercher sur le web",verN:"Voir dans l'actualité",verQ:"Faire vérifier sur le web",verOk:"Question envoyée : la réponse sourcée sera publiée ci-dessous après la prochaine mise à jour (chaque matin).",verNo:"Envoi impossible depuis ce compte.",faqT:"Questions vérifiées",faqSrc:"Sources",faqWait:"En attente de vérification"});
+Object.assign(T.en,{verT:"This answer doesn't come (entirely) from the site: it relies on the assistant's general knowledge. Check it with a source:",verG:"Search the web",verN:"See it in the news",verQ:"Get it verified on the web",verOk:"Question sent: the sourced answer will be published below after the next update (every morning).",verNo:"Can't send from this account.",faqT:"Verified questions",faqSrc:"Sources",faqWait:"Awaiting verification"});
+let faqs=[],dbNs=null,lastQ="";
+Object.assign(T.fr,{nHum:"Humain & IA",hmT:"Humain & IA",hmP:"Nos points de vue : l'IA change d'outil chaque mois, ton savoir-faire reste. Ce qui fait la valeur de l'humain, et comment avancer avec la vague plutôt que contre elle.",hAll:"Tous",themes:{savoirfaire:"Le savoir-faire d'abord",humain:"L'humain irremplaçable",vague:"Suivre la vague"},read:"Lire l'article",minr:"min de lecture",opinion:"Point de vue"});
+Object.assign(T.en,{nHum:"Human & AI",hmT:"Human & AI",hmP:"Our views: AI tools change every month, your know-how stays. What makes humans valuable, and how to move with the wave rather than against it.",hAll:"All",themes:{savoirfaire:"Know-how first",humain:"The irreplaceable human",vague:"Ride the wave"},read:"Read the article",minr:"min read",opinion:"Opinion"});
+let articles=[],hfil="all",openArt=new Set();
+Object.assign(T.fr,{nAg:"Agenda",agT:"Agenda de l'IA",agP:"Conférences, forums, salons et ateliers sur l'IA, au Maroc, en Afrique et dans le monde. Vérifie toujours les dates sur le site officiel avant de réserver.",egpL:"Voir les événements passés",rAll:"Partout",
+ regions:{maroc:"Maroc",afrique:"Afrique",europe:"Europe",ameriques:"Amériques","moyen-orient":"Moyen-Orient",asie:"Asie-Pacifique","en-ligne":"En ligne"},
+ types:{conference:"Conférence",forum:"Forum / sommet",salon:"Salon",atelier:"Atelier / formation"},tAll:"Tous les types",
+ fmts:{presentiel:"Sur place",hybride:"Hybride","en-ligne":"En ligne"},site:"Site officiel",cal:"Ajouter à l'agenda",evEmpty:"Aucun événement à venir pour ce filtre.",
+ propS:"Proposer un événement",pN:"Nom de l'événement",pD:"Dates (ex. 12-13 mars 2027)",pC:"Ville, pays",pU:"Lien officiel (https://…)",pB:"Envoyer",pOk:"Merci ! L'événement sera vérifié puis ajouté à l'agenda.",pNo:"Envoi impossible depuis ce compte."});
+Object.assign(T.en,{nAg:"Events",agT:"AI events calendar",agP:"AI conferences, forums, trade shows and workshops in Morocco, Africa and worldwide. Always check dates on the official site before booking.",egpL:"Show past events",rAll:"Everywhere",
+ regions:{maroc:"Morocco",afrique:"Africa",europe:"Europe",ameriques:"Americas","moyen-orient":"Middle East",asie:"Asia-Pacific","en-ligne":"Online"},
+ types:{conference:"Conference",forum:"Forum / summit",salon:"Trade show",atelier:"Workshop / training"},tAll:"All types",
+ fmts:{presentiel:"In person",hybride:"Hybrid","en-ligne":"Online"},site:"Official site",cal:"Add to calendar",evEmpty:"No upcoming events for this filter.",
+ propS:"Suggest an event",pN:"Event name",pD:"Dates (e.g. 12-13 March 2027)",pC:"City, country",pU:"Official link (https://…)",pB:"Send",pOk:"Thanks! The event will be checked, then added to the calendar.",pNo:"Can't send from this account."});
+let events=[],egr="all",egt="all",egp=false;
+let apps=[],afil="all";
+let models=[],mstate="loading",msort="aa",mdir=-1,mfil="all";
+let era="all",month="all";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>typeof u==="string"&&u.startsWith("https://")?u:"";
+let lang="fr";try{lang=localStorage.getItem("sig-lang")||((navigator.language||"fr").startsWith("fr")?"fr":"en")}catch(e){}
+let items=[],cat="all",q="",state="loading",openLi=new Set();
+
+const pick=(d,k)=>String(d[k+"_"+lang]||d[k+"_fr"]||d[k+"_en"]||"");
+const fmtDay=ds=>{const d=new Date(ds+"T12:00:00Z");if(isNaN(d))return{big:esc(ds),small:""};
+ const now=new Date();const key=x=>x.toISOString().slice(0,10);const y=new Date(now-864e5);
+ const rel=ds===key(now)?T[lang].today:ds===key(y)?T[lang].yest:"";
+ const loc=lang==="fr"?"fr-FR":"en-GB";
+ return{big:d.toLocaleDateString(loc,{day:"numeric",month:"short",timeZone:"UTC"}),small:rel||d.toLocaleDateString(loc,{weekday:"long",timeZone:"UTC"})}};
+
+function chrome(){const t=T[lang];document.documentElement.lang=lang;
+ $("tagline").textContent=t.tag;$("leadTag").textContent=t.lead;$("pulseT").textContent=t.pulseT;$("pulseS").textContent=t.pulseS;
+ $("lTotal").textContent=t.total;$("lWeek").textContent=t.week;$("lLast").textContent=t.last;$("q").placeholder=t.q;$("foot").textContent=t.foot;
+ $("lfr").setAttribute("aria-pressed",lang==="fr");$("len").setAttribute("aria-pressed",lang==="en");
+ for(const k of ["since","nFil","nHist","hT","hP","hBack","nAsk","nCmp","nSrc","aT","aP","askb","cT","cP","cNote","sT","sP","nApp","lT","lP","nHum","hmT","hmP","nAg","agT","agP","egpL","propS","pB"])$(k).textContent=t[k];
+ for(const k of ["pN","pD","pC","pU"])$(k).placeholder=t[k];
+ $("egr").innerHTML=["all",...Object.keys(t.regions)].map(k=>`<button class="chip" data-r="${k}" aria-pressed="${k===egr}">${esc(k==="all"?t.rAll:t.regions[k])}</button>`).join("");
+ $("egt").innerHTML=`<option value="all">${esc(t.tAll)}</option>`+Object.keys(t.types).map(k=>`<option value="${k}"${k===egt?" selected":""}>${esc(t.types[k])}</option>`).join("");
+ $("hfil").innerHTML=["all",...Object.keys(t.themes)].map(k=>`<button class="chip" data-h="${k}" aria-pressed="${k===hfil}">${esc(k==="all"?t.hAll:t.themes[k])}</button>`).join("");
+ const doms=[...new Set(apps.map(a=>a.domain).filter(Boolean))];if(afil!=="all"&&!doms.includes(afil))afil="all";
+ $("afil").innerHTML=["all",...doms].map(k=>`<button class="chip" data-a="${esc(k)}" aria-pressed="${k===afil}">${esc(k==="all"?t.aAll:(t.doms[k]||k))}</button>`).join("");
+ $("askq").placeholder=t.askPh;
+ $("sugg").innerHTML=t.sugg.map(s=>`<button class="chip" type="button" data-q="${esc(s)}">${esc(s)}</button>`).join("");
+ $("mfil").innerHTML=[["all",t.mAll],["open",t.mOpen],["closed",t.mClosed]].map(([k,l])=>`<button class="chip" data-m="${k}" aria-pressed="${k===mfil}">${esc(l)}</button>`).join("");
+ const loc=lang==="fr"?"fr-FR":"en-GB";const months=[...new Set(items.map(d=>(d.date||"").slice(0,7)).filter(Boolean))].sort().reverse();
+ if(month!=="all"&&!months.includes(month))month="all";
+ $("month").innerHTML=`<option value="all">${esc(t.allM)}</option>`+months.map(m=>{const d=new Date(m+"-15T12:00:00Z");const l=d.toLocaleDateString(loc,{month:"long",year:"numeric",timeZone:"UTC"});const n=items.filter(x=>(x.date||"").startsWith(m)).length;return `<option value="${esc(m)}"${m===month?" selected":""}>${esc(l)} (${n})</option>`}).join("");
+ $("eras").innerHTML=["all",...Object.keys(t.eras)].map(k=>`<button class="chip" data-e="${k}" aria-pressed="${k===era}">${esc(k==="all"?t.allE:t.eras[k])}</button>`).join("");
+ const keys=["all",...Object.keys(t.cats)];
+ $("chips").innerHTML=keys.map(k=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${esc(k==="all"?t.all:t.cats[k])}</button>`).join("")}
+
+function visible(){const s=q.trim().toLowerCase();
+ return items.filter(d=>(cat==="all"||d.cat===cat)&&(month==="all"||(d.date||"").startsWith(month))&&(!s||[d.title_fr,d.title_en,d.sum_fr,d.sum_en,d.src].join(" ").toLowerCase().includes(s)))}
+
+function renderLead(){const t=T[lang];const d=items[0];
+ if(!d){$("leadArt").innerHTML="";$("leadMeta").textContent="";$("leadTitle").textContent=state==="ready"?t.empty:state==="nodb"?t.nodb:t.loading;$("leadSum").textContent="";$("leadFoot").innerHTML="";return}
+ const f=fmtDay(d.date);$("leadMeta").textContent=`${t.cats[d.cat]||d.cat} · ${f.small} ${f.big}`;$("leadArt").innerHTML=art(d);
+ $("leadTitle").textContent=pick(d,"title");$("leadSum").textContent=pick(d,"sum");
+ const u=safeUrl(d.url);$("leadFoot").innerHTML=(u?`<a class="btn solid" href="${esc(u)}" target="_blank" rel="noopener">${esc(t.read)} · ${esc(d.src)}</a>`:"")+(safeUrl(d.video)?`<a class="btn vid" href="${esc(safeUrl(d.video))}" target="_blank" rel="noopener">▶ ${esc(t.vid)}</a>`:"")+`<a class="btn" href="#${esc(d.id)}">${esc(t.li)}</a>`}
+
+function renderFeed(){const t=T[lang];const box=$("feed");
+ if(state!=="ready"){box.innerHTML=`<div class="state">${esc(state==="nodb"?t.nodb:state==="slow"?t.slow:state==="err"?t.err:t.loading)}</div>`;return}
+ if(!items.length){box.innerHTML=`<div class="state">${esc(t.empty)}</div>`;return}
+ const list=visible();if(!list.length){box.innerHTML=`<div class="state">${esc(t.none)}</div>`;return}
+ const days=[];for(const d of list){const g=days[days.length-1];if(g&&g.date===d.date)g.items.push(d);else days.push({date:d.date,items:[d]})}
+ box.innerHTML=days.map(g=>{const f=fmtDay(g.date);return `<section class="day"><h3><b>${esc(f.big)}</b>${esc(f.small)}</h3><div class="cards">${g.items.map(d=>{const u=safeUrl(d.url);const open=openLi.has(d.id);const v=safeUrl(d.video);return `<article class="card" id="${esc(d.id)}"><div class="art" aria-hidden="true">${art(d)}</div>
+ <span class="cat">${esc(t.cats[d.cat]||d.cat)}</span><h4>${esc(pick(d,"title"))}</h4><p>${esc(pick(d,"sum"))}</p>
+ <div class="row"><span class="src">${esc(t.src)} : ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(d.src)}</a>`:esc(d.src)}</span>
+ ${v?`<a class="btn vid" href="${esc(v)}" target="_blank" rel="noopener">▶ ${esc(t.vid)}${d.vsrc?" · "+esc(d.vsrc):""}</a>`:""}<button class="btn" data-li="${esc(d.id)}" aria-expanded="${open}">${esc(open?t.hide:t.li)}</button></div>
+ <div class="li${open?" open":""}"><textarea readonly aria-label="${esc(t.li)}">${esc(pick(d,"li"))}</textarea><div class="row"><button class="btn solid" data-copy="${esc(d.id)}">${esc(t.copy)}</button><span class="note" data-msg="${esc(d.id)}"></span></div></div></article>`}).join("")}</div></section>`}).join("")}
+
+const svg=$("pulse");
+function drawPulse(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const days=[];const now=new Date();for(let i=13;i>=0;i--){days.push(new Date(now-i*864e5).toISOString().slice(0,10))}
+ const counts=days.map(k=>items.filter(d=>d.date===k).length);const max=Math.max(3,...counts);
+ const pad=22,bw=(W-8)/14;const loc=lang==="fr"?"fr-FR":"en-GB";
+ let out=`<line x1="0" x2="${W}" y1="${H-pad}" y2="${H-pad}" stroke="#3a4f86"/>`;
+ counts.forEach((c,i)=>{const h=Math.max(c?6:2,(H-pad-18)*c/max);const x=4+i*bw+bw*.18,w=bw*.64;const last=i===13;
+  out+=`<rect x="${x}" y="${H-pad-h}" width="${w}" height="${h}" rx="3" fill="${last?"#e0115f":c?"#8fa6e0":"#2a3f75"}"><title>${days[i]} : ${c}</title></rect>`;
+  if(c&&W>300)out+=`<text x="${x+w/2}" y="${H-pad-h-5}" fill="#dfe6fa" font-size="11" text-anchor="middle">${c}</text>`;
+  if(i===0||i===13||(W>420&&i===6)){const d=new Date(days[i]+"T12:00:00Z");out+=`<text x="${x+w/2}" y="${H-6}" fill="#b9c4e4" font-size="11" text-anchor="${i===0?"start":i===13?"end":"middle"}">${esc(d.toLocaleDateString(loc,{day:"numeric",month:"short",timeZone:"UTC"}))}</text>`}});
+ svg.innerHTML=out;
+ const wk=days.slice(7);$("sTotal").textContent=items.length;$("sWeek").textContent=items.filter(d=>wk.includes(d.date)).length;
+ const last=items.reduce((m,d)=>d.added&&d.added>m?d.added:m,"");
+ $("sLast").textContent=last?new Date(last).toLocaleDateString(loc,{day:"numeric",month:"short"}):"—"}
+const ro=new ResizeObserver(drawPulse);ro.observe(svg);
+
+function renderHist(){const t=T[lang];const fr=lang==="fr";
+ $("tl").innerHTML=HIST.filter(h=>era==="all"||h[1]===era).map(h=>`<li class="${h[2]?"big":""}"><span class="yr">${esc(h[0])}</span><div><span class="era">${esc(t.eras[h[1]])}</span><h4>${esc(fr?h[3]:h[4])}</h4><p>${esc(fr?h[5]:h[6])}</p></div></li>`).join("")}
+
+const fmtCtx=n=>!n?"—":n>=1e6?(Math.round(n/1e5)/10)+" M":Math.round(n/1e3)+" k";
+const fmtP=n=>typeof n==="number"?"$"+(n<1?n.toFixed(2):n%1?n.toFixed(2):n):"—";
+const fmtMD=s=>{if(!s)return"—";const d=new Date((s.length===7?s+"-15":s)+"T12:00:00Z");if(isNaN(d))return esc(s);const loc=lang==="fr"?"fr-FR":"en-GB";return d.toLocaleDateString(loc,s.length===7?{month:"short",year:"numeric",timeZone:"UTC"}:{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})};
+function mlist(){return models.filter(m=>mfil==="all"||(mfil==="open")===!!m.open).sort((a,b)=>{const va=a[msort],vb=b[msort];const na=va==null||va==="",nb=vb==null||vb==="";if(na&&nb)return 0;if(na)return 1;if(nb)return-1;return (typeof va==="string"?String(va).localeCompare(vb):va-vb)*mdir})}
+function renderModels(){const t=T[lang];const tb=$("mt");
+ if(!models.length){tb.innerHTML=`<tbody><tr><td>${esc(mstate==="nodb"?t.nodb:t.mEmpty)}</td></tr></tbody>`;drawModels();return}
+ const cols=[["name",t.h.m,""],["date",t.h.d,""],["in",t.h.i,"num"],["out",t.h.o,"num"],["ctx",t.h.c,"num"],["aa",t.h.s,"num"],["open",t.h.a,""],["src",t.h.src,""]];
+ tb.innerHTML=`<thead><tr>${cols.map(([k,l,c])=>`<th class="${c}" aria-sort="${msort===k?(mdir>0?"ascending":"descending"):"none"}"><button data-s="${k}">${esc(l)}${msort===k?(mdir>0?" ↑":" ↓"):""}</button></th>`).join("")}</tr></thead><tbody>${mlist().map(m=>{const u=safeUrl(m.url);return `<tr>
+ <td><span class="m">${esc(m.name)}</span><span class="s"> · ${esc(m.maker)}</span>${m["note_"+lang]?`<div class="s">${esc(m["note_"+lang])}</div>`:""}</td>
+ <td>${fmtMD(m.date)}</td><td class="num">${fmtP(m.in)}</td><td class="num">${fmtP(m.out)}</td><td class="num">${fmtCtx(m.ctx)}</td>
+ <td class="num"><b>${typeof m.aa==="number"?m.aa.toFixed(1):esc(t.na)}</b></td>
+ <td><span class="tag${m.open?" open":""}">${esc(m.open?t.open:t.closed)}</span></td>
+ <td class="s">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(m.src)}</a>`:esc(m.src||"")}</td></tr>`}).join("")}</tbody>`;
+ drawModels()}
+const msvg=$("msvg");
+function drawModels(){const W=msvg.clientWidth,H=msvg.clientHeight;if(!W||!H)return;const t=T[lang];
+ const pts=models.filter(m=>typeof m.aa==="number"&&typeof m.out==="number"&&m.out>0&&(mfil==="all"||(mfil==="open")===!!m.open));
+ if(!pts.length){msvg.innerHTML="";return}
+ const L=W<520?36:48,R=W<520?12:24,Tp=20,B=46;const xs=pts.map(p=>Math.log10(p.out)),ys=pts.map(p=>p.aa);
+ const x0=Math.floor(Math.min(...xs)*2)/2-.15,x1=Math.ceil(Math.max(...xs)*2)/2+.15,y0=Math.floor((Math.min(...ys)-4)/5)*5,y1=Math.ceil((Math.max(...ys)+3)/5)*5;
+ const X=v=>L+(Math.log10(v)-x0)/(x1-x0)*(W-L-R),Y=v=>Tp+(1-(v-y0)/(y1-y0))*(H-Tp-B);
+ let o="";for(let v=y0;v<=y1;v+=5){o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" font-size="12" fill="var(--mute)" text-anchor="end">${v}</text>`}
+ for(const v of [0.5,1,2,5,10,20,50,100]){const lv=Math.log10(v);if(lv<x0||lv>x1)continue;o+=`<text x="${X(v)}" y="${H-26}" font-size="12" fill="var(--mute)" text-anchor="middle">$${v}</text>`}
+ o+=`<text x="${(L+W-R)/2}" y="${H-6}" font-size="12" fill="var(--mute)" text-anchor="middle">${esc(W<520?t.h.o:t.axX)}</text>`;
+ const placed=[];
+ pts.sort((a,b)=>b.aa-a.aa).forEach(p=>{const cx=X(p.out),cy=Y(p.aa);const lab=esc(p.name);const tw=p.name.length*6.6;let lx=cx+9,anc="start";if(lx+tw>W-R){lx=cx-9;anc="end"}let ly=cy+4;
+  const box=()=>anc==="start"?[lx,ly-11,lx+tw,ly+3]:[lx-tw,ly-11,lx,ly+3];let tries=0;while(tries<6&&placed.some(b=>{const a=box();return a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]})){ly+=14;tries++}placed.push(box());
+  o+=`<circle cx="${cx}" cy="${cy}" r="6" fill="${p.open?"#1f9d63":"#e0115f"}" stroke="var(--panel)" stroke-width="2"><title>${lab}: ${p.aa} · $${p.out}</title></circle>`;
+  if(W>=420||p.aa>=60)o+=`<text x="${lx}" y="${ly}" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="${anc}">${lab}</text>`});
+ msvg.innerHTML=o}
+const mro=new ResizeObserver(drawModels);mro.observe(msvg);
+function renderApps(){const t=T[lang];const box=$("appg");
+ if(!apps.length){box.innerHTML=`<div class="state">${esc(mstate==="nodb"?t.nodb:t.aEmpty)}</div>`;return}
+ const dk=Object.keys(t.doms);
+ box.innerHTML=apps.filter(a=>afil==="all"||a.domain===afil).sort((a,b)=>(b.latest_date||"").localeCompare(a.latest_date||"")).map(a=>{const u=safeUrl(a.url);const n=items.filter(d=>d.app===a.id).length;const ini=String(a.name||"?").replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(w=>/^[A-Za-z]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+ return `<article class="app"><div class="ahead"><span class="mono d${Math.max(0,dk.indexOf(a.domain))%6}" aria-hidden="true">${esc(ini)}</span><div><h3>${esc(a.name)}</h3><span class="ed">${esc(a.editor||"")} · ${esc(t.doms[a.domain]||a.domain||"")}</span></div></div>
+ <span class="feat">${esc(a.feature||"")}</span><p>${esc(a["what_"+lang]||a.what_fr||"")}</p>
+ <div class="last"><b>${esc(t.aLast)} · ${fmtMD(a.latest_date)}</b>${esc(a["latest_"+lang]||a.latest_fr||"")}</div>
+ <div class="row">${u?`<span class="src">${esc(t.aSrc)} : <a href="${esc(u)}" target="_blank" rel="noopener">${esc(a.src||"")}</a></span>`:""}<button class="btn" data-an="${esc(a.name)}">${esc(t.aNews)}${n?` (${n})`:""}</button></div></article>`}).join("")}
+function bodyHtml(s){return String(s||"").split(/\n\n+/).map(b=>{const ls=b.split("\n");if(ls.every(l=>/^- /.test(l)))return `<ul>${ls.map(l=>`<li>${esc(l.slice(2))}</li>`).join("")}</ul>`;if(/^[^\n]+\n- /.test(b)){const [first,...rest]=ls;return `<p>${esc(first)}</p><ul>${rest.map(l=>`<li>${esc(l.replace(/^- /,""))}</li>`).join("")}</ul>`}return `<p>${esc(b)}</p>`}).join("")}
+function renderArticles(){const t=T[lang];const box=$("arts");
+ if(!articles.length){box.innerHTML=`<div class="state">${esc(state==="nodb"?t.nodb:t.loading)}</div>`;return}
+ box.innerHTML=articles.filter(a=>hfil==="all"||a.theme===hfil).sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(a=>{const op=openArt.has(a.id);const li=openLi.has("a:"+a.id);
+ return `<article class="artc" id="${esc(a.id)}"><div class="art" aria-hidden="true">${art({id:a.id,cat:a.theme})}</div><div class="in">
+ <span class="cat">${esc(t.opinion)} · ${esc(t.themes[a.theme]||"")}</span><h3>${esc(a["title_"+lang]||a.title_fr)}</h3><p class="chapo">${esc(a["chapo_"+lang]||a.chapo_fr)}</p>
+ <span class="meta">${fmtMD(a.date)} · ${esc(String(a.read||4))} ${esc(t.minr)}</span>
+ <details data-art="${esc(a.id)}"${op?" open":""}><summary>${esc(t.read)}</summary><div class="body">${bodyHtml(a["body_"+lang]||a.body_fr)}</div>
+ <p class="src">${esc(t.faqSrc)} : ${(Array.isArray(a.sources)?a.sources:[]).filter(s=>safeUrl(s&&s.url)).map(s=>`<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.name||s.url)}</a>`).join(" · ")}</p></details>
+ <div class="row"><button class="btn" data-li="a:${esc(a.id)}" aria-expanded="${li}">${esc(li?t.hide:t.li)}</button></div>
+ <div class="li${li?" open":""}"><textarea readonly aria-label="${esc(t.li)}">${esc(a["li_"+lang]||a.li_fr)}</textarea><div class="row"><button class="btn solid" data-copy="a:${esc(a.id)}">${esc(t.copy)}</button><span class="note" data-msg="a:${esc(a.id)}"></span></div></div>
+ </div></article>`}).join("")}
+const ymd=s=>String(s||"").replace(/-/g,"");
+function calUrl(e){const t=T[lang];const end=new Date((e.end||e.start)+"T12:00:00Z");end.setUTCDate(end.getUTCDate()+1);
+ return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.name||"")+"&dates="+ymd(e.start)+"/"+end.toISOString().slice(0,10).replace(/-/g,"")+"&location="+encodeURIComponent([e.city,e.country].filter(Boolean).join(", "))+"&details="+encodeURIComponent((e["desc_"+lang]||"")+" "+(safeUrl(e.url)||""))}
+function renderEvents(){const t=T[lang];const box=$("evs");const today=new Date().toISOString().slice(0,10);const loc=lang==="fr"?"fr-FR":"en-GB";
+ if(!events.length){box.innerHTML=`<div class="state">${esc(state==="nodb"?t.nodb:t.loading)}</div>`;return}
+ const list=events.filter(e=>e.start&&(egp||(e.end||e.start)>=today)&&(egr==="all"||e.region===egr)&&(egt==="all"||e.type===egt)).sort((a,b)=>egp&&(b.end||b.start)<today&&(a.end||a.start)<today?b.start.localeCompare(a.start):a.start.localeCompare(b.start));
+ if(!list.length){box.innerHTML=`<div class="state">${esc(t.evEmpty)}</div>`;return}
+ box.innerHTML=list.map(e=>{const d=new Date(e.start+"T12:00:00Z");const d2=e.end&&e.end!==e.start?new Date(e.end+"T12:00:00Z"):null;const u=safeUrl(e.url);const old=(e.end||e.start)<today;
+ const range=d2?`${d.getUTCDate()}–${d2.toLocaleDateString(loc,{day:"numeric",month:"short",timeZone:"UTC"})}`:d.toLocaleDateString(loc,{day:"numeric",month:"short",timeZone:"UTC"});
+ return `<article class="ev${old?" old":""}"><div class="dt" aria-hidden="true"><b>${d.getUTCDate()}</b><span>${esc(d.toLocaleDateString(loc,{month:"short",timeZone:"UTC"}))}</span><small>${d.getUTCFullYear()}</small></div>
+ <div><div class="tags"><span class="tag">${esc(t.types[e.type]||e.type||"")}</span><span class="tag">${esc(t.regions[e.region]||"")}</span>${e.format?`<span class="tag">${esc(t.fmts[e.format]||e.format)}</span>`:""}</div>
+ <h3>${esc(e.name)}</h3><div class="where">${esc(range)} ${d2?d2.getUTCFullYear():d.getUTCFullYear()} · ${esc([e.city,e.country].filter(Boolean).join(", "))}</div>
+ <p>${esc(e["desc_"+lang]||e.desc_fr||"")}</p>${e["note_"+lang]?`<p class="note">${esc(e["note_"+lang])}</p>`:""}
+ <div class="row">${u?`<a class="btn solid" href="${esc(u)}" target="_blank" rel="noopener">${esc(t.site)}</a>`:""}${old?"":`<a class="btn" href="${esc(calUrl(e))}" target="_blank" rel="noopener">${esc(t.cal)}</a>`}${safeUrl(e.src_url)&&e.src_url!==e.url?`<span class="src">${esc(t.src)} : <a href="${esc(safeUrl(e.src_url))}" target="_blank" rel="noopener">${esc(e.src||"")}</a></span>`:""}</div></div></article>`}).join("")}
+function renderSources(){$("srcg").innerHTML=SOURCES.map(g=>`<div class="sgroup"><h3>${esc(g.k[lang])}</h3><ul>${g.l.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a><span>${esc(lang==="fr"?s[2]:s[3])}</span></li>`).join("")}</ul></div>`).join("")}
+function renderFound(){const t=T[lang];const box=$("found");const s=q.trim().toLowerCase();
+ if(!s){box.className="found";box.innerHTML="";return}
+ const fr=lang==="fr";const hm=models.filter(m=>[m.name,m.maker,m.note_fr,m.note_en].join(" ").toLowerCase().includes(s));
+ const hh=HIST.filter(h=>h.join(" ").toLowerCase().includes(s));
+ const hs=SOURCES.flatMap(g=>g.l).filter(x=>x.join(" ").toLowerCase().includes(s));const ha=apps.filter(a=>[a.name,a.editor,a.feature,a.what_fr,a.what_en].join(" ").toLowerCase().includes(s));
+ const n=visible().length;
+ let out=`<h3>${esc(t.fT)}</h3><p class="note">${n} ${esc(t.fN)}</p><ul>`;
+ if(hm.length)out+=`<li><a href="#comparer">${esc(t.fM)}</a> : ${hm.slice(0,6).map(m=>esc(m.name)).join(", ")}</li>`;
+ if(hh.length)out+=`<li><a href="#histoire">${esc(t.fH)}</a> : ${hh.slice(0,5).map(h=>esc(h[0]+" – "+(fr?h[3]:h[4]))).join(" · ")}</li>`;
+ const hx=articles.filter(a=>[a.title_fr,a.title_en,a.chapo_fr,a.chapo_en].join(" ").toLowerCase().includes(s));if(hx.length)out+=`<li><a href="#humain">${esc(t.nHum)}</a> : ${hx.slice(0,4).map(a=>esc(a["title_"+lang]||a.title_fr)).join(" · ")}</li>`;
+ if(ha.length)out+=`<li><a href="#logiciels">${esc(t.nApp)}</a> : ${ha.slice(0,6).map(a=>esc(a.name)).join(", ")}</li>`;
+ if(hs.length)out+=`<li>${esc(t.fS)} : ${hs.slice(0,6).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(", ")}</li>`;
+ box.innerHTML=out+"</ul>";box.className="found on"}
+
+function render(){chrome();renderLead();renderFeed();renderFound();renderModels();renderApps();renderArticles();renderEvents();renderFaq();renderSources();renderHist();drawPulse()}
+
+$("lfr").addEventListener("click",()=>{lang="fr";try{localStorage.setItem("sig-lang",lang)}catch(e){}render()});
+$("len").addEventListener("click",()=>{lang="en";try{localStorage.setItem("sig-lang",lang)}catch(e){}render()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;chrome();renderFeed()});
+$("month").addEventListener("change",e=>{month=e.target.value;renderFeed()});
+$("eras").addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(!b)return;era=b.dataset.e;chrome();renderHist()});
+let qt;$("q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value;renderFeed();renderFound()},150)});
+$("mt").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const k=b.dataset.s;if(msort===k)mdir=-mdir;else{msort=k;mdir=["name","maker","src"].includes(k)?1:-1}renderModels()});
+$("egr").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;egr=b.dataset.r;chrome();renderEvents()});
+$("egt").addEventListener("change",e=>{egt=e.target.value;renderEvents()});
+$("egp").addEventListener("change",e=>{egp=e.target.checked;renderEvents()});
+$("propF").addEventListener("submit",async e=>{e.preventDefault();const t=T[lang];if(!dbNs){$("pM").textContent=t.pNo;return}const url=$("pU").value.trim();if(!/^https:\/\//.test(url)){$("pU").focus();return}
+ $("pB").disabled=true;try{await dbNs.collection("proposals").add({name:$("pN").value.trim().slice(0,160),dates:$("pD").value.trim().slice(0,60),city:$("pC").value.trim().slice(0,80),url:url.slice(0,300),sent:new Date().toISOString(),status:"new"});$("pM").textContent=t.pOk;$("propF").reset()}catch(err){$("pM").textContent=t.pNo}finally{$("pB").disabled=false}});
+$("hfil").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b)return;hfil=b.dataset.h;chrome();renderArticles()});
+$("arts").addEventListener("toggle",e=>{const d=e.target.closest&&e.target.closest("details[data-art]");if(!d)return;d.open?openArt.add(d.dataset.art):openArt.delete(d.dataset.art)},true);
+$("arts").addEventListener("click",async e=>{const t=T[lang];const b=e.target.closest("[data-li]");if(b){const id=b.dataset.li;openLi.has(id)?openLi.delete(id):openLi.add(id);renderArticles();return}
+ const c=e.target.closest("[data-copy]");if(c){const card=c.closest(".artc");const ta=card.querySelector("textarea");const msg=card.querySelector("[data-msg]");try{await navigator.clipboard.writeText(ta.value);msg.textContent=t.copied}catch(err){ta.focus();ta.select();msg.textContent=t.sel}}});
+$("afil").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;afil=b.dataset.a;chrome();renderApps()});
+$("appg").addEventListener("click",e=>{const b=e.target.closest("[data-an]");if(!b)return;const nm=b.dataset.an;q=nm.split(" ")[0];$("q").value=q;cat="all";month="all";chrome();renderFeed();renderFound();$("fil").scrollIntoView({behavior:"smooth"})});
+$("mfil").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mfil=b.dataset.m;chrome();renderModels()});
+
+/* Assistant */
+const words=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").split(/[^a-z0-9.+-]+/).filter(w=>w.length>2);
+const score=(text,ws)=>{const tx=words(text).join(" ");return ws.reduce((n,w)=>n+(tx.includes(w)?1:0),0)};
+const slim=d=>({id:d.id,date:d.date,category:d.cat,title:d.title_fr+" / "+d.title_en,summary:lang==="fr"?d.sum_fr:d.sum_en,source:d.src,url:d.url});
+const TOOLS=[
+ {name:"search_news",description:"Search the site's AI news stories (all of them since launch) by keywords. Returns the best matches with date, summary, source and URL.",inputSchema:{type:"object",properties:{query:{type:"string"},limit:{type:"number"}},required:["query"]},
+  execute:({query,limit})=>{const ws=words(query);return items.map(d=>({d,s:score([d.title_fr,d.title_en,d.sum_fr,d.sum_en,d.src,d.cat].join(" "),ws)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.d.date.localeCompare(a.d.date)).slice(0,Math.min(limit||10,15)).map(x=>slim(x.d))}},
+ {name:"recent_news",description:"List the most recent AI news stories on the site, newest first, optionally limited to a category (models, business, policy, research, maroc, tools).",inputSchema:{type:"object",properties:{days:{type:"number"},category:{type:"string"}}},
+  execute:({days,category})=>{const cut=new Date(Date.now()-(days||7)*864e5).toISOString().slice(0,10);return items.filter(d=>d.date>=cut&&(!category||d.cat===category)).slice(0,25).map(slim)}},
+ {name:"get_models",description:"The site's comparison table of current AI models: maker, release date, API price in/out in USD per million tokens, context window, Artificial Analysis Intelligence Index v5 score (null if unknown), open weights or not, source.",inputSchema:{type:"object",properties:{}},
+  execute:()=>models.map(m=>({name:m.name,maker:m.maker,date:m.date,price_in:m.in,price_out:m.out,context:m.ctx,aa_index:m.aa,open_weights:!!m.open,note:m["note_"+lang]||"",source:m.src,url:m.url}))},
+ {name:"search_history",description:"Search the site's timeline of the history of AI since 1943.",inputSchema:{type:"object",properties:{query:{type:"string"}},required:["query"]},
+  execute:({query})=>{const ws=words(query);const r=HIST.map(h=>({h,s:score(h.join(" "),ws)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,8);return (r.length?r.map(x=>x.h):HIST).map(h=>({year:h[0],title:lang==="fr"?h[3]:h[4],text:lang==="fr"?h[5]:h[6]}))}},
+ {name:"get_software",description:"The site's profiles of major software products that integrate AI (e.g. Canva, Adobe Photoshop/Firefly, Microsoft 365 Copilot, Google Workspace Gemini, Notion, Figma, CapCut, Salesforce): editor, domain, AI feature name, what the AI does, latest update with date, source URL.",inputSchema:{type:"object",properties:{}},
+  execute:()=>apps.map(a=>({name:a.name,editor:a.editor,domain:a.domain,ai_feature:a.feature,what:a["what_"+lang]||a.what_fr,latest:a["latest_"+lang]||a.latest_fr,latest_date:a.latest_date,access:a["access_"+lang]||"",source:a.src,url:a.url}))},
+ {name:"search_faq",description:"Questions already researched on the web by the site's team, with verified answers and source URLs. Check it for any question the other tools don't answer.",inputSchema:{type:"object",properties:{query:{type:"string"}},required:["query"]},
+  execute:({query})=>{const ws=words(query);return faqs.filter(f=>f.answer_fr||f.answer_en).map(f=>({f,s:score([f.q,f.answer_fr,f.answer_en].join(" "),ws)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,5).map(x=>({question:x.f.q,answer:x.f["answer_"+lang]||x.f.answer_fr||x.f.answer_en,sources:x.f.sources||[]}))}},
+ {name:"get_articles",description:"The site's own opinion articles (section Human & AI): AI vs human know-how, why humans stay essential, riding the AI wave. Returns titles, summaries, full text and sources.",inputSchema:{type:"object",properties:{}},
+  execute:()=>articles.map(a=>({title:a["title_"+lang]||a.title_fr,theme:a.theme,summary:a["chapo_"+lang]||a.chapo_fr,text:a["body_"+lang]||a.body_fr,sources:a.sources||[]}))},
+ {name:"get_events",description:"The site's calendar of AI events (conferences, forums, trade shows, workshops) worldwide and in Morocco/Africa: name, type, region, city, start/end dates, format, description, official URL. Use for questions about upcoming AI events.",inputSchema:{type:"object",properties:{region:{type:"string"}}},
+  execute:({region})=>events.filter(e=>!region||e.region===region).sort((a,b)=>(a.start||"").localeCompare(b.start||"")).map(e=>({name:e.name,type:e.type,region:e.region,city:e.city,country:e.country,start:e.start,end:e.end,format:e.format,about:e["desc_"+lang]||e.desc_fr,note:e["note_"+lang]||"",url:e.url}))},
+ {name:"list_sources",description:"The directory of major AI sources (labs, media, French-language, Morocco & Africa, research, rankings) with URLs.",inputSchema:{type:"object",properties:{}},
+  execute:()=>SOURCES.map(g=>({group:g.k.en,sources:g.l.map(s=>({name:s[0],url:s[1],about:s[3]}))}))}
+];
+let sampleNs=null,asking=null;
+function showAnswer(text){const box=$("ans");box.className="answer on";box.textContent="";
+ const parts=String(text).split(/(https:\/\/[^\s)\]]+)/g);for(const p of parts){if(/^https:\/\//.test(p)){const a=document.createElement("a");a.href=p.replace(/[.,;:]+$/,"");a.target="_blank";a.rel="noopener";a.textContent=p;box.append(a)}else box.append(document.createTextNode(p))}}
+function showVerify(question){const t=T[lang];const enc=encodeURIComponent(question);
+ $("verT").textContent=t.verT;$("verG").textContent=t.verG;$("verG").href="https://www.google.com/search?q="+enc;
+ $("verN").textContent=t.verN;$("verN").href="https://news.google.com/search?q="+enc+(lang==="fr"?"&hl=fr&gl=MA&ceid=MA:fr":"&hl=en-US&gl=US&ceid=US:en");
+ $("verQ").textContent=t.verQ;$("verQ").disabled=false;$("verQ").hidden=!dbNs;$("verM").textContent="";$("ver").hidden=false}
+function renderFaq(){const t=T[lang];$("faqT").textContent=t.faqT;const list=faqs.filter(f=>f.answer_fr||f.answer_en).sort((a,b)=>(b.answered||"").localeCompare(a.answered||"")).slice(0,8);
+ $("faq").hidden=!list.length;$("faqL").innerHTML=list.map(f=>`<details><summary>${esc(f.q)}</summary><p class="fa">${esc(f["answer_"+lang]||f.answer_fr||f.answer_en)}</p><p class="note">${esc(t.faqSrc)} : ${(Array.isArray(f.sources)?f.sources:[]).filter(s=>safeUrl(s&&s.url)).map(s=>`<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.name||s.url)}</a>`).join(", ")}</p></details>`).join("")}
+function localAnswer(question){const fr=lang==="fr";const ws=words(question);const L=[];
+ const fq=TOOLS.find(x=>x.name==="search_faq").execute({query:question});
+ fq.slice(0,2).forEach(f=>{L.push((fr?"Réponse vérifiée : ":"Verified answer: ")+f.question);L.push(f.answer);(f.sources||[]).slice(0,2).forEach(s=>s&&s.url&&L.push("- "+(s.name||"")+" "+s.url));L.push("")});
+ const nw=TOOLS.find(x=>x.name==="search_news").execute({query:question,limit:5});
+ if(nw.length){L.push(fr?"Dans le fil de Signal IA :":"In the Signal IA wire:");nw.forEach(n=>L.push("- "+n.date+" · "+(fr?n.title.split(" / ")[0]:(n.title.split(" / ")[1]||n.title))+" ("+n.source+") "+n.url));L.push("")}
+ const ev=events.filter(e=>score([e.name,e.city,e.country,e.desc_fr,e.desc_en].join(" "),ws)>0&&(e.end||e.start||"")>=new Date().toISOString().slice(0,10)).slice(0,4);
+ if(ev.length){L.push(fr?"Dans l'agenda :":"In the agenda:");ev.forEach(e=>L.push("- "+e.name+" · "+e.city+" · "+e.start+(e.url?" "+e.url:"")));L.push("")}
+ const md=models.filter(m=>score([m.name,m.maker].join(" "),ws)>0).slice(0,4);
+ if(md.length){L.push(fr?"Dans le comparateur :":"In the model comparison:");md.forEach(m=>L.push("- "+m.name+" ("+m.maker+")"+(m.in!=null?" · $"+m.in+" / $"+m.out:"")+(m.aa!=null?" · AA "+m.aa:"")));L.push("")}
+ const hs=TOOLS.find(x=>x.name==="search_history").execute({query:question});
+ if(!L.length&&hs.length<HIST.length){L.push(fr?"Dans l'histoire de l'IA :":"In AI history:");hs.slice(0,3).forEach(h=>L.push("- "+h.year+" · "+h.title));L.push("")}
+ if(!L.length)L.push(fr?"Je n'ai rien trouvé sur ce sujet dans le site. Utilisez les liens ci-dessous pour chercher sur le web.":"Nothing on this topic in the site yet. Use the links below to search the web.");
+ else L.push(fr?"Pour aller plus loin, cherchez aussi sur le web :":"To go further, also search the web:");
+ showAnswer(L.join("\n").trim());showVerify(question)}
+async function ask(question){const t=T[lang];question=question.trim();if(!question)return;
+ if(!sampleNs){lastQ=question;localAnswer(question);return}
+ if(asking)asking.abort();const ctl=new AbortController();asking=ctl;showAnswer(t.thinking);$("askb").disabled=true;
+ const today=new Date().toISOString().slice(0,10);
+ const prompt=`You are the assistant of "Signal IA", a bilingual (French/English) website about artificial intelligence news, model comparisons, AI history and AI sources. Today is ${today}.
+Answer ANY question the visitor asks (AI or not). Always check the site first with its tools (search_news, recent_news, get_models, get_software, get_articles, get_events, search_faq, search_history, list_sources); call several if useful. Rules:
+- Answer in the same language as the question (French or English), clearly and simply, for a non-expert.
+- When facts come from the tools, give each source's name and URL exactly as the tools return it.
+- When the site does not cover the question, still answer helpfully from your general knowledge: say in one short line that this part does not come from the site, and name the kind of source that would confirm it (official site, institution, reference work). Only write a URL if a tool returned it, or if it is the homepage of a well-known official organisation you are certain of; never invent a link, figure, date or news item. For anything recent or likely to have changed, say your knowledge may be out of date.
+- Plain text only: short paragraphs, or lines starting with "- ". No markdown headings, bold or tables. Keep it under 250 words.
+- Very last line, on its own: write exactly [[site]] if the whole answer comes from the site's tools, or exactly [[hors-site]] if any part comes from your general knowledge.
+
+Visitor's question: ${question}`;
+ $("ver").hidden=true;lastQ=question;
+ const clean=s=>String(s).replace(/\n?\s*\[\[(hors-site|site)\]\]\s*$/,"").replace(/\[\[[a-z-]*\]?\]?\s*$/,"");
+ try{const r=await sampleNs(prompt,{tools:TOOLS,signal:ctl.signal,cache:false,onText:({text})=>{if(asking===ctl&&text)showAnswer(clean(text))}});if(asking===ctl){showAnswer(clean(r.text)||t.askErr);if(!/\[\[site\]\]\s*$/.test(r.text))showVerify(question)}}
+ catch(err){if(asking!==ctl||err?.name==="AbortError")return;if(err?.code==="not_granted"){sampleNs=null;showAnswer(t.askNo)}else if(err?.code==="rate_limited")showAnswer(t.askBusy);else showAnswer(err?.text||t.askErr)}
+ finally{if(asking===ctl){asking=null;$("askb").disabled=false}}}
+$("verQ").addEventListener("click",async()=>{const t=T[lang];if(!dbNs||!lastQ)return;$("verQ").disabled=true;
+ try{await dbNs.collection("questions").add({q:lastQ.slice(0,500),lang,asked:new Date().toISOString(),status:"new"});$("verM").textContent=t.verOk}catch(e){$("verM").textContent=t.verNo;$("verQ").hidden=true}});
+$("askf").addEventListener("submit",e=>{e.preventDefault();ask($("askq").value)});
+$("sugg").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;$("askq").value=b.dataset.q;ask(b.dataset.q)});
+(async()=>{try{sampleNs=await window.claude?.use("sample")}catch(e){sampleNs=null}})();
+$("feed").addEventListener("click",async e=>{const t=T[lang];
+ const b=e.target.closest("[data-li]");if(b){const id=b.dataset.li;openLi.has(id)?openLi.delete(id):openLi.add(id);renderFeed();return}
+ const c=e.target.closest("[data-copy]");if(c){const card=c.closest(".card");const ta=card.querySelector("textarea");const msg=card.querySelector("[data-msg]");
+  try{await navigator.clipboard.writeText(ta.value);msg.textContent=t.copied}catch(err){ta.focus();ta.select();msg.textContent=t.sel}}});
+window.addEventListener("hashchange",()=>{const id=decodeURIComponent(location.hash.slice(1));if(items.some(d=>d.id===id)){openLi.add(id);renderFeed();document.getElementById(id)?.scrollIntoView({block:"start"})}});
+
+render();
+async function loadStatic(){try{const r=await fetch("data/all.json",{cache:"no-cache"});if(!r.ok)return false;const d=await r.json();
+ const arr=x=>Array.isArray(x)?x:[];events=arr(d.events);articles=arr(d.articles);faqs=arr(d.faq);apps=arr(d.apps);models=arr(d.models);mstate="ready";
+ items=arr(d.news).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.rank||0)-(a.rank||0));state="ready";render();
+ const id=decodeURIComponent(location.hash.slice(1));if(id&&items.some(x=>x.id===id)){openLi.add(id);renderFeed();document.getElementById(id)?.scrollIntoView({block:"start"})}
+ $("propF").hidden=true;return true}catch(e){return false}}
+(async()=>{if(!window.claude&&await loadStatic())return;let db=null;try{db=await window.claude?.use("db")}catch(e){}
+ if(!db){state="nodb";mstate="nodb";render();return}
+ dbNs=db;
+ try{db.collection("events").limit(500).onSnapshot(snap=>{events=snap.docs.filter(s=>s.exists).map(s=>({id:s.id,...s.data()}));renderEvents()},()=>{})}catch(e){}
+ try{db.collection("articles").limit(300).onSnapshot(snap=>{articles=snap.docs.filter(s=>s.exists).map(s=>({id:s.id,...s.data()}));chrome();renderArticles()},()=>{})}catch(e){}
+ try{db.collection("faq").limit(300).onSnapshot(snap=>{faqs=snap.docs.filter(s=>s.exists).map(s=>({id:s.id,...s.data()}));renderFaq()},()=>{})}catch(e){}
+ try{db.collection("apps").limit(200).onSnapshot(snap=>{apps=snap.docs.filter(s=>s.exists).map(s=>({id:s.id,...s.data()}));chrome();renderApps();renderFound()},()=>{})}catch(e){}
+ try{db.collection("models").limit(200).onSnapshot(snap=>{models=snap.docs.filter(s=>s.exists).map(s=>({id:s.id,...s.data()}));mstate="ready";renderModels();renderFound()},()=>{mstate="err";renderModels()})}catch(e){}
+ const timer=setTimeout(()=>{if(state==="loading"){state="slow";render()}},10000);
+ try{db.collection("news").orderBy("date","desc").limit(500).onSnapshot(snap=>{
+   items=snap.docs.filter(s=>s.exists).map(s=>({id:s.id,...s.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.rank||0)-(a.rank||0));
+   if(!snap.metadata.fromCache)clearTimeout(timer);state="ready";render();
+   const id=decodeURIComponent(location.hash.slice(1));if(id&&items.some(d=>d.id===id)&&!openLi.has(id)){openLi.add(id);renderFeed();document.getElementById(id)?.scrollIntoView({block:"start"})}
+  },err=>{clearTimeout(timer);state="err";render()})}catch(e){clearTimeout(timer);state="err";render()}
+})();
+}
+</script>
+</body>
+</html>
