@@ -194,7 +194,16 @@ td .m{font-weight:700}td .s{font-size:13px;color:var(--mute)}
 .propf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:8px}
 .propf input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 @media(max-width:600px){.ev{grid-template-columns:76px minmax(0,1fr);gap:12px}.ev .dt b{font-size:24px}}
-footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 96px;color:var(--mute);font-size:14px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fbtn{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;min-width:48px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:var(--band);color:#fff;border:1px solid #3a4f86;font:700 15px "Red Hat Text",system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.fbtn svg{width:20px;height:20px;flex:none}
+#fabTop{padding:0;width:48px;background:var(--acc);border-color:var(--acc)}
+#fabTop[hidden],.sheet[hidden]{display:none}
+.fbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sheet{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:80px;z-index:21;width:min(300px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.3);padding:8px}
+.sheet a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;font-weight:600}
+.sheet a:hover,.sheet a:focus-visible{background:var(--bg);color:var(--acc2);outline:none}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.pulse .fig{min-height:160px}}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}.day h3{position:static}.day h3 b{display:inline;font-size:22px;margin-inline-end:8px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
@@ -688,6 +697,33 @@ async function loadStatic(){try{const r=await fetch("data/all.json",{cache:"no-c
    const id=decodeURIComponent(location.hash.slice(1));if(id&&items.some(d=>d.id===id)&&!openLi.has(id)){openLi.add(id);renderFeed();document.getElementById(id)?.scrollIntoView({block:"start"})}
   },err=>{clearTimeout(timer);state="err";render()})}catch(e){clearTimeout(timer);state="err";render()}
 })();
+}
+</script>
+<nav class="sheet" id="sheet" hidden aria-label="Menu"></nav>
+<div class="fab">
+ <button class="fbtn" id="fabTop" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <button class="fbtn" id="fabMenu" type="button" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span id="fabMenuL">Menu</span></button>
+</div>
+<script>
+{
+const sheet=document.getElementById("sheet"),bMenu=document.getElementById("fabMenu"),bTop=document.getElementById("fabTop");
+const L={fr:{top:"Revenir en haut",home:"Haut de page"},en:{top:"Back to top",home:"Top of page"}};
+const lg=()=>document.documentElement.lang==="en"?"en":"fr";
+const labels=()=>{const t=L[lg()];bTop.setAttribute("aria-label",t.top);bTop.title=t.top};
+labels();new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+const close=()=>{sheet.hidden=true;bMenu.setAttribute("aria-expanded","false")};
+const place=()=>{const r=bMenu.parentElement.getBoundingClientRect();sheet.style.bottom=(innerHeight-r.top+10)+"px"};
+const open=()=>{sheet.innerHTML="";const h=document.createElement("a");h.href="#";h.textContent=L[lg()].home;h.dataset.top="1";sheet.append(h);
+ document.querySelectorAll("header .nav a").forEach(a=>{const c=document.createElement("a");c.href=a.getAttribute("href");c.textContent=a.textContent;sheet.append(c)});
+ place();sheet.hidden=false;bMenu.setAttribute("aria-expanded","true");sheet.querySelector("a")?.focus()};
+const toTop=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+bMenu.addEventListener("click",e=>{e.stopPropagation();sheet.hidden?open():close()});
+sheet.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(a.dataset.top){e.preventDefault();toTop()}close()});
+document.addEventListener("click",e=>{if(!sheet.hidden&&!sheet.contains(e.target))close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden){close();bMenu.focus()}});
+bTop.addEventListener("click",toTop);
+const onScroll=()=>{const show=scrollY>500;if(bTop.hidden===show){bTop.hidden=!show;if(!sheet.hidden)place()}};
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",()=>{if(!sheet.hidden)place()});onScroll();
 }
 </script>
 </body>
