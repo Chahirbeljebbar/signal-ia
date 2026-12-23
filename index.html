@@ -97,7 +97,6 @@ a{color:inherit}
 .nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;font-size:15px}
 .nav a{color:#dfe6fa;text-decoration:none;min-height:38px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
 .nav a:hover,.nav a:focus-visible{border-color:var(--acc);outline:none}
-.since{display:inline-block;margin-top:6px;font-size:13px;color:#dfe6fa;background:#13295e;border-radius:6px;padding:2px 10px}
 select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .hist{background:var(--panel);border-top:1px solid var(--line)}
 .hist .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:end;margin-bottom:24px}
@@ -215,7 +214,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 96px;color:va
   <div class="mast">
    <div class="brand">
     <svg viewBox="210 40 130 130" aria-hidden="true"><rect x="210" y="40" width="130" height="130" rx="30" fill="#e0115f"/><path d="M249 72V140" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M261 140L284 72L307 140" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 116H268L275 104L283 124L291 96L298 116H334" fill="none" stroke="#e0115f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 116H268L275 104L283 124L291 96L298 116H334" fill="none" stroke="#0b1f4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div><h1>Signal IA</h1><p id="tagline">Les nouveautés de l'intelligence artificielle, chaque jour, sourcées.</p><span class="since" id="since">En ligne depuis le 25 novembre 2026</span></div>
+    <div><h1>Signal IA</h1><p id="tagline">Les nouveautés de l'intelligence artificielle, chaque jour, sourcées.</p></div>
    </div>
    <nav class="nav" aria-label="Sections"><a href="#demander" id="nAsk">Poser une question</a><a href="#fil" id="nFil">Le fil</a><a href="#humain" id="nHum">Humain & IA</a><a href="#agenda" id="nAg">Agenda</a><a href="#comparer" id="nCmp">Comparer les modèles</a><a href="#logiciels" id="nApp">Logiciels & IA</a><a href="#sources" id="nSrc">Sources</a><a href="#histoire" id="nHist">Histoire de l'IA</a></nav>
    <div class="lang" role="group" aria-label="Langue / Language">
@@ -325,9 +324,9 @@ const T={
  en:{tag:"What's new in artificial intelligence, every day, with sources.",lead:"Top story",pulseT:"Activity over the last 14 days",pulseS:"Number of stories published per day",total:"stories",week:"in 7 days",last:"last update",q:"Search a model, a company…",all:"All",src:"Source",li:"LinkedIn post",hide:"Hide post",copy:"Copy post",copied:"Copied",sel:"Text selected: Ctrl+C",read:"Read the source",loading:"Loading the wire…",slow:"The wire is slow to answer. It will appear as soon as it can be reached.",nodb:"The wire can't be read in this view. Open the page signed in to claude.ai.",empty:"No stories yet: the first update is on its way.",none:"No results for this filter.",err:"The wire could not be loaded.",foot:"Updated automatically every day. Every story links to its source; company announcements are presented as such.",today:"Today",yest:"Yesterday",
   cats:{models:"Models",business:"Business",policy:"Policy & regulation",research:"Research",maroc:"Morocco & Africa",tools:"Software & tools"}}
 };
-Object.assign(T.fr,{since:"En ligne depuis le 25 novembre 2026",nFil:"Le fil",nHist:"Histoire de l'IA",hT:"L'IA depuis sa création",hP:"Des premiers neurones formels de 1943 à l'IA générative : les étapes qui ont mené aux nouveautés du fil.",hBack:"Suivre la suite au quotidien",allM:"Tous les mois",allE:"Toutes les époques",
+Object.assign(T.fr,{nFil:"Le fil",nHist:"Histoire de l'IA",hT:"L'IA depuis sa création",hP:"Des premiers neurones formels de 1943 à l'IA générative : les étapes qui ont mené aux nouveautés du fil.",hBack:"Suivre la suite au quotidien",allM:"Tous les mois",allE:"Toutes les époques",
  eras:{found:"Fondations (1943–1969)",winter:"Hivers et renouveaux (1970–1996)",ml:"Apprentissage automatique (1997–2016)",gen:"IA générative (2017– )"}});
-Object.assign(T.en,{since:"Online since 25 November 2026",nFil:"The wire",nHist:"History of AI",hT:"AI since the beginning",hP:"From the first formal neurons in 1943 to generative AI: the milestones that led to today's wire.",hBack:"Follow what comes next, daily",allM:"All months",allE:"All eras",
+Object.assign(T.en,{nFil:"The wire",nHist:"History of AI",hT:"AI since the beginning",hP:"From the first formal neurons in 1943 to generative AI: the milestones that led to today's wire.",hBack:"Follow what comes next, daily",allM:"All months",allE:"All eras",
  eras:{found:"Foundations (1943–1969)",winter:"Winters and revivals (1970–1996)",ml:"Machine learning (1997–2016)",gen:"Generative AI (2017– )"}});
 const HIST=[
  ["1943","found",0,"Le premier neurone formel","The first formal neuron","Warren McCulloch et Walter Pitts décrivent un modèle mathématique du neurone : la base lointaine des réseaux de neurones.","Warren McCulloch and Walter Pitts describe a mathematical model of the neuron, the distant basis of neural networks."],
@@ -442,7 +441,7 @@ function chrome(){const t=T[lang];document.documentElement.lang=lang;
  $("tagline").textContent=t.tag;$("leadTag").textContent=t.lead;$("pulseT").textContent=t.pulseT;$("pulseS").textContent=t.pulseS;
  $("lTotal").textContent=t.total;$("lWeek").textContent=t.week;$("lLast").textContent=t.last;$("q").placeholder=t.q;$("foot").textContent=t.foot;
  $("lfr").setAttribute("aria-pressed",lang==="fr");$("len").setAttribute("aria-pressed",lang==="en");
- for(const k of ["since","nFil","nHist","hT","hP","hBack","nAsk","nCmp","nSrc","aT","aP","askb","cT","cP","cNote","sT","sP","nApp","lT","lP","nHum","hmT","hmP","nAg","agT","agP","egpL","propS","pB"])$(k).textContent=t[k];
+ for(const k of ["nFil","nHist","hT","hP","hBack","nAsk","nCmp","nSrc","aT","aP","askb","cT","cP","cNote","sT","sP","nApp","lT","lP","nHum","hmT","hmP","nAg","agT","agP","egpL","propS","pB"])$(k).textContent=t[k];
  for(const k of ["pN","pD","pC","pU"])$(k).placeholder=t[k];
  $("egr").innerHTML=["all",...Object.keys(t.regions)].map(k=>`<button class="chip" data-r="${k}" aria-pressed="${k===egr}">${esc(k==="all"?t.rAll:t.regions[k])}</button>`).join("");
  $("egt").innerHTML=`<option value="all">${esc(t.tAll)}</option>`+Object.keys(t.types).map(k=>`<option value="${k}"${k===egt?" selected":""}>${esc(t.types[k])}</option>`).join("");
