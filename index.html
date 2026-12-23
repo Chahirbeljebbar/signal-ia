@@ -44,7 +44,7 @@ a{color:inherit}
 .lang button{all:unset;cursor:pointer;min-width:52px;min-height:38px;text-align:center;border-radius:999px;font-weight:600;font-size:15px;color:#c9d3ef}
 .lang button[aria-pressed=true]{background:#fff;color:#0b1f4b}
 .lang button:focus-visible,.chip:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.5vw,28px)}
 .lead{background:#fff;color:#0d1530;border-radius:14px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:14px;min-height:300px}
 :root[data-theme=dark] .lead{background:#0e1a3d;color:#e8ecf7}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lead{background:#0e1a3d;color:#e8ecf7}}
@@ -53,13 +53,6 @@ a{color:inherit}
 .lead h2{font-size:clamp(28px,3.6vw,46px);line-height:1.05;font-weight:800}
 .lead p{margin:0;font-size:17px;max-width:62ch;color:inherit;opacity:.86}
 .lead .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.pulse{background:#13295e;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.pulse h3{font-size:17px;font-weight:700}
-.pulse small{color:#b9c4e4;font-size:14px}
-.fig{position:relative;min-height:200px;flex:1}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.stats{display:flex;gap:18px;flex-wrap:wrap}
-.stats b{display:block;font-family:"Red Hat Display";font-size:clamp(26px,3vw,34px);line-height:1}
-.stats span{font-size:13px;color:#b9c4e4}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .search{flex:1 1 220px;position:relative}
@@ -203,7 +196,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 96px;color:va
 .sheet{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:80px;z-index:21;width:min(300px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.3);padding:8px}
 .sheet a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;font-weight:600}
 .sheet a:hover,.sheet a:focus-visible{background:var(--bg);color:var(--acc2);outline:none}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.pulse .fig{min-height:160px}}
+@media(min-width:861px){.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto auto 1fr auto;column-gap:clamp(20px,3vw,36px)}.lead>:not(.art){grid-column:2}.lead .art{position:relative;grid-column:1;grid-row:1/span 4;height:auto;margin:calc(-1*clamp(20px,3vw,36px)) 0 calc(-1*clamp(20px,3vw,36px)) calc(-1*clamp(20px,3vw,36px));border-radius:14px 0 0 14px}.lead .art svg{position:absolute;inset:0}}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}.day h3{position:static}.day h3 b{display:inline;font-size:22px;margin-inline-end:8px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
@@ -229,12 +222,6 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 96px;color:va
     <p id="leadSum"></p>
     <div class="foot" id="leadFoot"></div>
    </article>
-   <aside class="pulse">
-    <h3 id="pulseT">Activité des 14 derniers jours</h3>
-    <small id="pulseS">Nombre de nouveautés publiées par jour</small>
-    <div class="fig"><svg id="pulse" role="img" aria-label="Nouveautés par jour"></svg></div>
-    <div class="stats"><div><b id="sTotal">0</b><span id="lTotal">nouveautés</span></div><div><b id="sWeek">0</b><span id="lWeek">sur 7 jours</span></div><div><b id="sLast">—</b><span id="lLast">dernière mise à jour</span></div></div>
-   </aside>
   </div>
  </div>
 </header>
@@ -438,8 +425,8 @@ const fmtDay=ds=>{const d=new Date(ds+"T12:00:00Z");if(isNaN(d))return{big:esc(d
  return{big:d.toLocaleDateString(loc,{day:"numeric",month:"short",timeZone:"UTC"}),small:rel||d.toLocaleDateString(loc,{weekday:"long",timeZone:"UTC"})}};
 
 function chrome(){const t=T[lang];document.documentElement.lang=lang;
- $("tagline").textContent=t.tag;$("leadTag").textContent=t.lead;$("pulseT").textContent=t.pulseT;$("pulseS").textContent=t.pulseS;
- $("lTotal").textContent=t.total;$("lWeek").textContent=t.week;$("lLast").textContent=t.last;$("q").placeholder=t.q;$("foot").textContent=t.foot;
+ $("tagline").textContent=t.tag;$("leadTag").textContent=t.lead;
+ $("q").placeholder=t.q;$("foot").textContent=t.foot;
  $("lfr").setAttribute("aria-pressed",lang==="fr");$("len").setAttribute("aria-pressed",lang==="en");
  for(const k of ["nFil","nHist","hT","hP","hBack","nAsk","nCmp","nSrc","aT","aP","askb","cT","cP","cNote","sT","sP","nApp","lT","lP","nHum","hmT","hmP","nAg","agT","agP","egpL","propS","pB"])$(k).textContent=t[k];
  for(const k of ["pN","pD","pC","pU"])$(k).placeholder=t[k];
@@ -478,21 +465,6 @@ function renderFeed(){const t=T[lang];const box=$("feed");
  ${v?`<a class="btn vid" href="${esc(v)}" target="_blank" rel="noopener">▶ ${esc(t.vid)}${d.vsrc?" · "+esc(d.vsrc):""}</a>`:""}<button class="btn" data-li="${esc(d.id)}" aria-expanded="${open}">${esc(open?t.hide:t.li)}</button></div>
  <div class="li${open?" open":""}"><textarea readonly aria-label="${esc(t.li)}">${esc(pick(d,"li"))}</textarea><div class="row"><button class="btn solid" data-copy="${esc(d.id)}">${esc(t.copy)}</button><span class="note" data-msg="${esc(d.id)}"></span></div></div></article>`}).join("")}</div></section>`}).join("")}
 
-const svg=$("pulse");
-function drawPulse(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
- const days=[];const now=new Date();for(let i=13;i>=0;i--){days.push(new Date(now-i*864e5).toISOString().slice(0,10))}
- const counts=days.map(k=>items.filter(d=>d.date===k).length);const max=Math.max(3,...counts);
- const pad=22,bw=(W-8)/14;const loc=lang==="fr"?"fr-FR":"en-GB";
- let out=`<line x1="0" x2="${W}" y1="${H-pad}" y2="${H-pad}" stroke="#3a4f86"/>`;
- counts.forEach((c,i)=>{const h=Math.max(c?6:2,(H-pad-18)*c/max);const x=4+i*bw+bw*.18,w=bw*.64;const last=i===13;
-  out+=`<rect x="${x}" y="${H-pad-h}" width="${w}" height="${h}" rx="3" fill="${last?"#e0115f":c?"#8fa6e0":"#2a3f75"}"><title>${days[i]} : ${c}</title></rect>`;
-  if(c&&W>300)out+=`<text x="${x+w/2}" y="${H-pad-h-5}" fill="#dfe6fa" font-size="11" text-anchor="middle">${c}</text>`;
-  if(i===0||i===13||(W>420&&i===6)){const d=new Date(days[i]+"T12:00:00Z");out+=`<text x="${x+w/2}" y="${H-6}" fill="#b9c4e4" font-size="11" text-anchor="${i===0?"start":i===13?"end":"middle"}">${esc(d.toLocaleDateString(loc,{day:"numeric",month:"short",timeZone:"UTC"}))}</text>`}});
- svg.innerHTML=out;
- const wk=days.slice(7);$("sTotal").textContent=items.length;$("sWeek").textContent=items.filter(d=>wk.includes(d.date)).length;
- const last=items.reduce((m,d)=>d.added&&d.added>m?d.added:m,"");
- $("sLast").textContent=last?new Date(last).toLocaleDateString(loc,{day:"numeric",month:"short"}):"—"}
-const ro=new ResizeObserver(drawPulse);ro.observe(svg);
 
 function renderHist(){const t=T[lang];const fr=lang==="fr";
  $("tl").innerHTML=HIST.filter(h=>era==="all"||h[1]===era).map(h=>`<li class="${h[2]?"big":""}"><span class="yr">${esc(h[0])}</span><div><span class="era">${esc(t.eras[h[1]])}</span><h4>${esc(fr?h[3]:h[4])}</h4><p>${esc(fr?h[5]:h[6])}</p></div></li>`).join("")}
@@ -577,7 +549,7 @@ function renderFound(){const t=T[lang];const box=$("found");const s=q.trim().toL
  if(hs.length)out+=`<li>${esc(t.fS)} : ${hs.slice(0,6).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(", ")}</li>`;
  box.innerHTML=out+"</ul>";box.className="found on"}
 
-function render(){chrome();renderLead();renderFeed();renderFound();renderModels();renderApps();renderArticles();renderEvents();renderFaq();renderSources();renderHist();drawPulse()}
+function render(){chrome();renderLead();renderFeed();renderFound();renderModels();renderApps();renderArticles();renderEvents();renderFaq();renderSources();renderHist()}
 
 $("lfr").addEventListener("click",()=>{lang="fr";try{localStorage.setItem("sig-lang",lang)}catch(e){}render()});
 $("len").addEventListener("click",()=>{lang="en";try{localStorage.setItem("sig-lang",lang)}catch(e){}render()});
