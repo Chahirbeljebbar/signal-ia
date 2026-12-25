@@ -200,6 +200,9 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 96px;color:va
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}.day h3{position:static}.day h3 b{display:inline;font-size:22px;margin-inline-end:8px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 .more{display:flex;justify-content:center;margin:22px 0 8px}.more .btn{padding:12px 26px;font-size:15px}.more .note{color:inherit;opacity:.75;font-weight:400}
+.art{position:relative}.art img{display:block;width:100%;height:100%;object-fit:cover}.art .credit{position:absolute;right:6px;bottom:6px;background:rgba(11,31,75,.78);color:#fff;font-size:11px;padding:2px 7px;border-radius:5px;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.art .credit a{color:#fff}
+.play{all:unset;cursor:pointer;display:block;position:relative;width:100%;height:100%}.play .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#e0115f;color:#fff;display:grid;place-items:center;font-size:22px;padding-left:4px;box-sizing:border-box;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .15s}.play:hover .pb,.play:focus-visible .pb{transform:translate(-50%,-50%) scale(1.1)}.play:focus-visible{outline:3px solid #e0115f;outline-offset:-3px}
+.art iframe{display:block;width:100%;height:100%;border:0}.card>.art.playing{grid-column:1/-1;grid-row:auto;aspect-ratio:16/9}.lead .art.playing{height:auto;aspect-ratio:16/9}
 </style>
 </head>
 <body>
@@ -217,7 +220,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 96px;color:va
   </div>
   <div class="hero">
    <article class="lead" id="lead" aria-live="polite">
-    <div class="art" id="leadArt" aria-hidden="true"></div>
+    <div class="art" id="leadArt"></div>
     <div class="kicker"><span class="live" id="leadTag">À la une</span><span id="leadMeta">Chargement…</span></div>
     <h2 id="leadTitle">Le fil se charge</h2>
     <p id="leadSum"></p>
@@ -451,10 +454,20 @@ function visible(){const s=q.trim().toLowerCase();
 
 function renderLead(){const t=T[lang];const d=items[0];
  if(!d){$("leadArt").innerHTML="";$("leadMeta").textContent="";$("leadTitle").textContent=state==="ready"?t.empty:state==="nodb"?t.nodb:t.loading;$("leadSum").textContent="";$("leadFoot").innerHTML="";return}
- const f=fmtDay(d.date);$("leadMeta").textContent=`${t.cats[d.cat]||d.cat} · ${f.small} ${f.big}`;$("leadArt").innerHTML=art(d);
+ const f=fmtDay(d.date);$("leadMeta").textContent=`${t.cats[d.cat]||d.cat} · ${f.small} ${f.big}`;$("leadArt").innerHTML=media(d);
  $("leadTitle").textContent=pick(d,"title");$("leadSum").textContent=pick(d,"sum");
  const u=safeUrl(d.url);$("leadFoot").innerHTML=(u?`<a class="btn solid" href="${esc(u)}" target="_blank" rel="noopener">${esc(t.read)} · ${esc(d.src)}</a>`:"")+(safeUrl(d.video)?`<a class="btn vid" href="${esc(safeUrl(d.video))}" target="_blank" rel="noopener">▶ ${esc(t.vid)}</a>`:"")+`<a class="btn" href="#${esc(d.id)}">${esc(t.li)}</a>`}
 
+const LIVE=!window.claude;
+function ytId(u){u=safeUrl(u);if(!u)return "";const m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);return m?m[1]:""}
+function media(d){if(!LIVE)return `<span aria-hidden="true">${art(d)}</span>`;const fr=lang==="fr";const y=ytId(d.video);
+ if(y)return `<button class="play" data-yt="${y}" aria-label="${fr?"Lire la vidéo":"Play the video"}${d.vsrc?" · "+esc(d.vsrc):""}"><img src="https://i.ytimg.com/vi/${y}/hqdefault.jpg" alt="" loading="lazy" data-fb="${esc(d.id)}"><span class="pb" aria-hidden="true">▶</span></button>`;
+ const im=safeUrl(d.img);if(im)return `<img src="${esc(im)}" alt="${esc(pick(d,"title"))}" loading="lazy" referrerpolicy="no-referrer" data-fb="${esc(d.id)}">${d.img_src?`<span class="credit">${fr?"Photo":"Photo"} : ${safeUrl(d.img_url)?`<a href="${esc(safeUrl(d.img_url))}" target="_blank" rel="noopener">${esc(d.img_src)}</a>`:esc(d.img_src)}</span>`:""}`;
+ return `<span aria-hidden="true">${art(d)}</span>`}
+document.addEventListener("error",e=>{const im=e.target;if(!(im instanceof HTMLImageElement)||!im.dataset.fb)return;const d=items.find(x=>x.id===im.dataset.fb);const box=im.closest(".art");if(d&&box)box.innerHTML=`<span aria-hidden="true">${art(d)}</span>`},true);
+document.addEventListener("click",e=>{const b=e.target.closest("button.play[data-yt]");if(!b)return;const box=b.closest(".art");const f=document.createElement("iframe");
+ f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";f.title=b.getAttribute("aria-label")||"Video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
+ box.classList.add("playing");box.innerHTML="";box.append(f)});
 let PAGE=5,shown=5,feedSig="";
 function showId(id){const i=visible().findIndex(d=>d.id===id);if(i>=shown)shown=Math.ceil((i+1)/PAGE)*PAGE}
 function renderFeed(){const t=T[lang];const box=$("feed");
@@ -464,7 +477,7 @@ function renderFeed(){const t=T[lang];const box=$("feed");
  const sig=cat+"|"+month+"|"+q;if(sig!==feedSig){feedSig=sig;shown=PAGE}
  const list=all.slice(0,shown);const rest=all.length-list.length;
  const days=[];for(const d of list){const g=days[days.length-1];if(g&&g.date===d.date)g.items.push(d);else days.push({date:d.date,items:[d]})}
- box.innerHTML=days.map(g=>{const f=fmtDay(g.date);return `<section class="day"><h3><b>${esc(f.big)}</b>${esc(f.small)}</h3><div class="cards">${g.items.map(d=>{const u=safeUrl(d.url);const open=openLi.has(d.id);const v=safeUrl(d.video);return `<article class="card" id="${esc(d.id)}"><div class="art" aria-hidden="true">${art(d)}</div>
+ box.innerHTML=days.map(g=>{const f=fmtDay(g.date);return `<section class="day"><h3><b>${esc(f.big)}</b>${esc(f.small)}</h3><div class="cards">${g.items.map(d=>{const u=safeUrl(d.url);const open=openLi.has(d.id);const v=safeUrl(d.video);return `<article class="card" id="${esc(d.id)}"><div class="art">${media(d)}</div>
  <span class="cat">${esc(t.cats[d.cat]||d.cat)}</span><h4>${esc(pick(d,"title"))}</h4><p>${esc(pick(d,"sum"))}</p>
  <div class="row"><span class="src">${esc(t.src)} : ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(d.src)}</a>`:esc(d.src)}</span>
  ${v?`<a class="btn vid" href="${esc(v)}" target="_blank" rel="noopener">▶ ${esc(t.vid)}${d.vsrc?" · "+esc(d.vsrc):""}</a>`:""}<button class="btn" data-li="${esc(d.id)}" aria-expanded="${open}">${esc(open?t.hide:t.li)}</button></div>
