@@ -199,6 +199,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 96px;color:va
 @media(min-width:861px){.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto auto 1fr auto;column-gap:clamp(20px,3vw,36px)}.lead>:not(.art){grid-column:2}.lead .art{position:relative;grid-column:1;grid-row:1/span 4;height:auto;margin:calc(-1*clamp(20px,3vw,36px)) 0 calc(-1*clamp(20px,3vw,36px)) calc(-1*clamp(20px,3vw,36px));border-radius:14px 0 0 14px}.lead .art svg{position:absolute;inset:0}}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}.day h3{position:static}.day h3 b{display:inline;font-size:22px;margin-inline-end:8px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.more{display:flex;justify-content:center;margin:22px 0 8px}.more .btn{padding:12px 26px;font-size:15px}.more .note{color:inherit;opacity:.75;font-weight:400}
 </style>
 </head>
 <body>
@@ -454,16 +455,20 @@ function renderLead(){const t=T[lang];const d=items[0];
  $("leadTitle").textContent=pick(d,"title");$("leadSum").textContent=pick(d,"sum");
  const u=safeUrl(d.url);$("leadFoot").innerHTML=(u?`<a class="btn solid" href="${esc(u)}" target="_blank" rel="noopener">${esc(t.read)} · ${esc(d.src)}</a>`:"")+(safeUrl(d.video)?`<a class="btn vid" href="${esc(safeUrl(d.video))}" target="_blank" rel="noopener">▶ ${esc(t.vid)}</a>`:"")+`<a class="btn" href="#${esc(d.id)}">${esc(t.li)}</a>`}
 
+let PAGE=5,shown=5,feedSig="";
+function showId(id){const i=visible().findIndex(d=>d.id===id);if(i>=shown)shown=Math.ceil((i+1)/PAGE)*PAGE}
 function renderFeed(){const t=T[lang];const box=$("feed");
  if(state!=="ready"){box.innerHTML=`<div class="state">${esc(state==="nodb"?t.nodb:state==="slow"?t.slow:state==="err"?t.err:t.loading)}</div>`;return}
  if(!items.length){box.innerHTML=`<div class="state">${esc(t.empty)}</div>`;return}
- const list=visible();if(!list.length){box.innerHTML=`<div class="state">${esc(t.none)}</div>`;return}
+ const all=visible();if(!all.length){box.innerHTML=`<div class="state">${esc(t.none)}</div>`;return}
+ const sig=cat+"|"+month+"|"+q;if(sig!==feedSig){feedSig=sig;shown=PAGE}
+ const list=all.slice(0,shown);const rest=all.length-list.length;
  const days=[];for(const d of list){const g=days[days.length-1];if(g&&g.date===d.date)g.items.push(d);else days.push({date:d.date,items:[d]})}
  box.innerHTML=days.map(g=>{const f=fmtDay(g.date);return `<section class="day"><h3><b>${esc(f.big)}</b>${esc(f.small)}</h3><div class="cards">${g.items.map(d=>{const u=safeUrl(d.url);const open=openLi.has(d.id);const v=safeUrl(d.video);return `<article class="card" id="${esc(d.id)}"><div class="art" aria-hidden="true">${art(d)}</div>
  <span class="cat">${esc(t.cats[d.cat]||d.cat)}</span><h4>${esc(pick(d,"title"))}</h4><p>${esc(pick(d,"sum"))}</p>
  <div class="row"><span class="src">${esc(t.src)} : ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(d.src)}</a>`:esc(d.src)}</span>
  ${v?`<a class="btn vid" href="${esc(v)}" target="_blank" rel="noopener">▶ ${esc(t.vid)}${d.vsrc?" · "+esc(d.vsrc):""}</a>`:""}<button class="btn" data-li="${esc(d.id)}" aria-expanded="${open}">${esc(open?t.hide:t.li)}</button></div>
- <div class="li${open?" open":""}"><textarea readonly aria-label="${esc(t.li)}">${esc(pick(d,"li"))}</textarea><div class="row"><button class="btn solid" data-copy="${esc(d.id)}">${esc(t.copy)}</button><span class="note" data-msg="${esc(d.id)}"></span></div></div></article>`}).join("")}</div></section>`}).join("")}
+ <div class="li${open?" open":""}"><textarea readonly aria-label="${esc(t.li)}">${esc(pick(d,"li"))}</textarea><div class="row"><button class="btn solid" data-copy="${esc(d.id)}">${esc(t.copy)}</button><span class="note" data-msg="${esc(d.id)}"></span></div></div></article>`}).join("")}</div></section>`}).join("")+(rest>0?`<div class="more"><button class="btn solid" data-more="1">${lang==="fr"?"Voir plus":"See more"} <span class="note">(${rest} ${lang==="fr"?(rest>1?"restantes":"restante"):"more"})</span></button></div>`:"")}
 
 
 function renderHist(){const t=T[lang];const fr=lang==="fr";
@@ -642,16 +647,17 @@ $("askf").addEventListener("submit",e=>{e.preventDefault();ask($("askq").value)}
 $("sugg").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;$("askq").value=b.dataset.q;ask(b.dataset.q)});
 (async()=>{try{sampleNs=await window.claude?.use("sample")}catch(e){sampleNs=null}})();
 $("feed").addEventListener("click",async e=>{const t=T[lang];
- const b=e.target.closest("[data-li]");if(b){const id=b.dataset.li;openLi.has(id)?openLi.delete(id):openLi.add(id);renderFeed();return}
+ if(e.target.closest("[data-more]")){shown+=PAGE;renderFeed();return}
+ const b=e.target.closest("[data-li]");if(b){const id=b.dataset.li;openLi.has(id)?openLi.delete(id):openLi.add(id);showId(id);renderFeed();return}
  const c=e.target.closest("[data-copy]");if(c){const card=c.closest(".card");const ta=card.querySelector("textarea");const msg=card.querySelector("[data-msg]");
   try{await navigator.clipboard.writeText(ta.value);msg.textContent=t.copied}catch(err){ta.focus();ta.select();msg.textContent=t.sel}}});
-window.addEventListener("hashchange",()=>{const id=decodeURIComponent(location.hash.slice(1));if(items.some(d=>d.id===id)){openLi.add(id);renderFeed();document.getElementById(id)?.scrollIntoView({block:"start"})}});
+window.addEventListener("hashchange",()=>{const id=decodeURIComponent(location.hash.slice(1));if(items.some(d=>d.id===id)){openLi.add(id);showId(id);renderFeed();document.getElementById(id)?.scrollIntoView({block:"start"})}});
 
 render();
 async function loadStatic(){try{const r=await fetch("data/all.json",{cache:"no-cache"});if(!r.ok)return false;const d=await r.json();
  const arr=x=>Array.isArray(x)?x:[];events=arr(d.events);articles=arr(d.articles);faqs=arr(d.faq);apps=arr(d.apps);models=arr(d.models);mstate="ready";
  items=arr(d.news).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.rank||0)-(a.rank||0));state="ready";render();
- const id=decodeURIComponent(location.hash.slice(1));if(id&&items.some(x=>x.id===id)){openLi.add(id);renderFeed();document.getElementById(id)?.scrollIntoView({block:"start"})}
+ const id=decodeURIComponent(location.hash.slice(1));if(id&&items.some(x=>x.id===id)){openLi.add(id);showId(id);renderFeed();document.getElementById(id)?.scrollIntoView({block:"start"})}
  $("propF").hidden=true;return true}catch(e){return false}}
 (async()=>{if(!window.claude&&await loadStatic())return;let db=null;try{db=await window.claude?.use("db")}catch(e){}
  if(!db){state="nodb";mstate="nodb";render();return}
@@ -665,7 +671,7 @@ async function loadStatic(){try{const r=await fetch("data/all.json",{cache:"no-c
  try{db.collection("news").orderBy("date","desc").limit(500).onSnapshot(snap=>{
    items=snap.docs.filter(s=>s.exists).map(s=>({id:s.id,...s.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.rank||0)-(a.rank||0));
    if(!snap.metadata.fromCache)clearTimeout(timer);state="ready";render();
-   const id=decodeURIComponent(location.hash.slice(1));if(id&&items.some(d=>d.id===id)&&!openLi.has(id)){openLi.add(id);renderFeed();document.getElementById(id)?.scrollIntoView({block:"start"})}
+   const id=decodeURIComponent(location.hash.slice(1));if(id&&items.some(d=>d.id===id)&&!openLi.has(id)){openLi.add(id);showId(id);renderFeed();document.getElementById(id)?.scrollIntoView({block:"start"})}
   },err=>{clearTimeout(timer);state="err";render()})}catch(e){clearTimeout(timer);state="err";render()}
 })();
 }
